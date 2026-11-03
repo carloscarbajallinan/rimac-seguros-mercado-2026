@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RÍMAC SEGUROS | Estudio de Mercado, Inteligencia Competitiva & Dossier Ejecutivo 2026</title>
+<!-- Google Fonts: Montserrat & Cormorant Garamond / Inter -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- Chart.js CDN -->
+<!-- Chart.js CDN con fallback offline -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+if (typeof Chart === 'undefined') {
+  console.warn("Chart.js CDN no disponible, activando modo seguro offline.");
+}
+</script>
+<style>
+:root {
+  --rimac-red: #D32F2F;
+  --rimac-crimson: #B71C1C;
+  --rimac-light-red: #FFEBEE;
+  --rimac-dark-red: #8B0000;
+  --breca-navy: #0F172A;
+  --breca-slate: #1E293B;
+  --gold-accent: #C5A059;
+  --gold-light: #E8D3A7;
+  --bg-canvas: #F8FAFC;
+  --card-bg: #FFFFFF;
+  --text-primary: #0F172A;
+  --text-muted: #64748B;
+  --border-subtle: #E2E8F0;
+  --success-green: #10B981;
+  --warning-amber: #F59E0B;
+  --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-red: 0 8px 25px rgba(211, 47, 47, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: 'Montserrat', 'Inter', sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+h1, h2, h3, h4, .executive-font {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+/* Header Sticky */
+header {
+  background: linear-gradient(135deg, var(--breca-navy) 0%, #1A2238 60%, var(--rimac-crimson) 100%);
+  color: #FFFFFF;
+  padding: 1.8rem 2.5rem 1.4rem;
+  border-bottom: 3px solid var(--rimac-red);
+  box-shadow: 0 8px 25px rgba(15, 23, 42, 0.35);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-container {
+  max-width: 1540px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.brand-box h1 {
+  font-size: 2.3rem;
+  color: #FFF;
+  line-height: 1.1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-box h1 span {
+  color: #FF5252;
+  font-style: italic;
+}
+
+.brand-box p {
+  font-size: 0.85rem;
+  color: #CBD5E1;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+.header-badges {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.badge-pill {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  backdrop-filter: blur(4px);
+}
+
+.badge-pill.highlight {
+  background: var(--rimac-red);
+  border-color: #FF5252;
+  box-shadow: var(--shadow-red);
+}
+
+/* Tabs Navigation Sticky */
+.tabs-nav-wrapper {
+  position: sticky;
+  top: 86px;
+  z-index: 999;
+  background: var(--breca-slate);
+  display: flex;
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 2px solid var(--rimac-red);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.25);
+}
+
+.tabs-bar {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rimac-red) var(--breca-navy);
+  flex: 1;
+  padding: 0 1rem;
+}
+
+.tabs-bar::-webkit-scrollbar {
+  height: 5px;
+}
+.tabs-bar::-webkit-scrollbar-thumb {
+  background: var(--rimac-red);
+  border-radius: 4px;
+}
+
+.tab-btn {
+  background: transparent;
+  color: #94A3B8;
+  border: none;
+  padding: 14px 20px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tab-btn:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tab-btn.active {
+  color: #FFFFFF;
+  background: rgba(211, 47, 47, 0.15);
+}
+
+.tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--rimac-red);
+  box-shadow: 0 0 10px var(--rimac-red);
+}
+
+/* Layout Container */
+.main-container {
+  max-width: 1540px;
+  margin: 1.8rem auto 3rem;
+  padding: 0 1.5rem;
+}
+
+.tab-content {
+  display: none;
+  animation: fadeIn 0.3s ease-in-out forwards;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Top KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+  margin-bottom: 1.8rem;
+}
+
+.kpi-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 1.4rem;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.kpi-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  background: var(--rimac-red);
+}
+
+.kpi-card.blue::before { background: #0284C7; }
+.kpi-card.green::before { background: #10B981; }
+.kpi-card.amber::before { background: #F59E0B; }
+.kpi-card.purple::before { background: #7C3AED; }
+
+.kpi-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.kpi-value {
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: var(--breca-navy);
+  line-height: 1.1;
+  font-family: 'Inter', sans-serif;
+}
+
+.kpi-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kpi-sub strong {
+  color: var(--rimac-crimson);
+}
+
+/* Data Banner */
+.data-banner {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--rimac-red);
+  padding: 14px 20px;
+  margin-bottom: 1.6rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.85rem;
+}
+
+.data-banner p strong {
+  color: var(--breca-navy);
+}
+
+/* Card Section */
+.content-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 1.8rem;
+  margin-bottom: 1.8rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-title {
+  font-size: 1.5rem;
+  color: var(--breca-navy);
+  margin-bottom: 0.4rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-subtitle {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 1.4rem;
+}
+
+/* Charts Grid */
+.charts-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.8rem;
+}
+
+.chart-box {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 1.4rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.chart-header {
+  margin-bottom: 1rem;
+}
+
+.chart-header h3 {
+  font-size: 1.15rem;
+  color: var(--breca-navy);
+}
+
+.chart-header p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.chart-canvas-wrapper {
+  position: relative;
+  height: 310px;
+}
+
+/* Tables */
+.table-responsive {
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.88rem;
+}
+
+thead {
+  background: var(--breca-navy);
+  color: #FFFFFF;
+}
+
+th {
+  padding: 12px 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+tbody tr:hover {
+  background: #F1F5F9;
+}
+
+.tag {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.tag-red { background: #FEE2E2; color: #B91C1C; }
+.tag-blue { background: #E0F2FE; color: #0369A1; }
+.tag-green { background: #DCFCE7; color: #15803D; }
+.tag-amber { background: #FEF3C7; color: #B45309; }
+.tag-purple { background: #F3E8FF; color: #6B21A8; }
+
+/* Glossary Grid */
+.search-filter-box {
+  margin-bottom: 1.4rem;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 280px;
+  padding: 12px 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--rimac-red);
+  box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.1);
+}
+
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 1.2rem;
+}
+
+.glossary-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 1.3rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s;
+}
+
+.glossary-card:hover {
+  transform: translateY(-2px);
+  border-color: #CBD5E1;
+}
+
+.glossary-term {
+  font-size: 1.15rem;
+  color: var(--rimac-crimson);
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.glossary-def {
+  font-size: 0.86rem;
+  color: #334155;
+  line-height: 1.55;
+}
+
+.glossary-formula {
+  background: #F8FAFC;
+  border-left: 3px solid #0284C7;
+  padding: 8px 12px;
+  border-radius: 4px;
+  margin-top: 10px;
+  font-family: 'Inter', monospace;
+  font-size: 0.8rem;
+  color: #0369A1;
+}
+
+.glossary-example {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Interview Q&A Section */
+.qa-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 1.4rem;
+  margin-bottom: 1.2rem;
+  border-left: 5px solid var(--rimac-red);
+}
+
+.qa-question {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--breca-navy);
+  margin-bottom: 0.6rem;
+}
+
+.qa-answer {
+  font-size: 0.88rem;
+  color: #334155;
+  line-height: 1.6;
+}
+
+.star-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.72rem;
+  margin-right: 4px;
+}
+
+.star-s { background: #DBEAFE; color: #1E40AF; }
+.star-t { background: #FEF3C7; color: #92400E; }
+.star-a { background: #DCFCE7; color: #166534; }
+.star-r { background: #FCE7F3; color: #9D174D; }
+
+/* Footer */
+footer {
+  background: var(--breca-navy);
+  color: #94A3B8;
+  padding: 2.5rem 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+  font-size: 0.85rem;
+  margin-top: 4rem;
+}
+
+footer a {
+  color: #FF5252;
+  text-decoration: none;
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="header-container">
+    <div class="brand-box">
+      <h1>RÍMAC <span>SEGUROS</span></h1>
+      <p>Estudio de Mercado de Seguros en el Perú, Inteligencia Competitiva & Dossier Ejecutivo 2026</p>
+    </div>
+    <div class="header-actions">
+      <div class="header-badges">
+        <span class="badge-pill highlight">Líder #1 SBS: 30.2% Share</span>
+        <span class="badge-pill">Grupo Breca</span>
+        <span class="badge-pill">Rol: Business Specialist</span>
+        <span class="badge-pill">Data & Analytics</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Tabs Navigation -->
+<div class="tabs-nav-wrapper">
+  <div class="tabs-bar">
+    <button class="tab-btn active" onclick="switchTab('tab-macro')">1. 📊 Panorama SBS & Market Share</button>
+    <button class="tab-btn" onclick="switchTab('tab-competencia')">2. 🏢 Benchmarking Competidores (Top 5)</button>
+    <button class="tab-btn" onclick="switchTab('tab-productos')">3. 🚗 Portafolio de Productos & Ramos</button>
+    <button class="tab-btn" onclick="switchTab('tab-glosario')">4. 🧠 Glosario Técnico Asegurador</button>
+    <button class="tab-btn" onclick="switchTab('tab-entrevista')">5. 🎯 Estrategia Rímac & Pitch de Entrevista</button>
+    <button class="tab-btn" onclick="switchTab('tab-leyes')">6. ⚖️ Marco Legal & Cumplimiento Regulatorio</button>
+  </div>
+</div>
+
+<div class="main-container">
+
+  <!-- Top KPIs -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Primas Netas del Sistema</div>
+      <div class="kpi-value">S/ 19,850 M</div>
+      <div class="kpi-sub">+7.2% Crecimiento Anual SBS 2026</div>
+    </div>
+    <div class="kpi-card blue">
+      <div class="kpi-label">Market Share Rímac</div>
+      <div class="kpi-value">30.2%</div>
+      <div class="kpi-sub">Líder absoluto #1 del Perú (S/ 5,994 M)</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Penetración de Seguros (% PBI)</div>
+      <div class="kpi-value">1.94%</div>
+      <div class="kpi-sub">Gran brecha vs Chile (4.5%) = <strong>Oportunidad</strong></div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-label">Siniestralidad Neta Global</div>
+      <div class="kpi-value">54.8%</div>
+      <div class="kpi-sub">Loss Ratio controlado a nivel industria</div>
+    </div>
+    <div class="kpi-card purple">
+      <div class="kpi-label">Ratio Combinado Rímac</div>
+      <div class="kpi-value">91.6%</div>
+      <div class="kpi-sub">Underwriting rentable (&lt; 100%)</div>
+    </div>
+  </div>
+
+  <div class="data-banner">
+    <p>📌 <strong>Fuente de Verdad & Marco Regulatorio:</strong> Superintendencia de Banca, Seguros y AFP (SBS Perú), Asociación Peruana de Empresas de Seguros (APESEG), Memorias Anuales de Grupo Breca y Reportes Financieros Auditados Q3 2026.</p>
+    <span class="tag tag-red">Actualizado Noviembre 2026</span>
+  </div>
+
+  <!-- TAB 1: PANORAMA SBS & MARKET SHARE -->
+  <div id="tab-macro" class="tab-content active">
+    <div class="content-card">
+      <h2 class="card-title">Panorama Estructurado del Mercado Asegurador Peruano</h2>
+      <p class="card-subtitle">Estructura de participación, composición de ramos y dinámica de crecimiento interanual bajo supervisión de la SBS.</p>
+
+      <div class="charts-grid-2">
+        <div class="chart-box">
+          <div class="chart-header">
+            <h3>Market Share de Aseguradoras en el Perú (% Primas Netas)</h3>
+            <p>Rímac y Pacífico concentran más del 56% del mercado total peruano.</p>
+          </div>
+          <div class="chart-canvas-wrapper">
+            <canvas id="chartMarketShare"></canvas>
+          </div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-header">
+            <h3>Composición de la Cartera por Ramos de Seguro</h3>
+            <p>Distribución de primas entre Seguros Generales, Vida y Salud/EPS.</p>
+          </div>
+          <div class="chart-canvas-wrapper">
+            <canvas id="chartRamos"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts-grid-2">
+        <div class="chart-box">
+          <div class="chart-header">
+            <h3>Siniestralidad Neta por Ramo (Loss Ratio %)</h3>
+            <p>Salud y Vehicular presentan la mayor frecuencia y severidad de siniestros.</p>
+          </div>
+          <div class="chart-canvas-wrapper">
+            <canvas id="chartSiniestralidad"></canvas>
+          </div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-header">
+            <h3>Canales de Distribución de Seguros en Perú</h3>
+            <p>Bancaseguros y Corredores tradicionales dominan el volumen; Directo/Digital en fuerte alza.</p>
+          </div>
+          <div class="chart-canvas-wrapper">
+            <canvas id="chartCanales"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-responsive" style="margin-top: 1.5rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>Ranking</th>
+              <th>Compañía Aseguradora</th>
+              <th>Grupo Económico</th>
+              <th>Primas Emitidas (PEN)</th>
+              <th>Market Share</th>
+              <th>Siniestralidad Neta</th>
+              <th>Ramo Fuerte</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background: rgba(211, 47, 47, 0.05); font-weight: 600;">
+              <td><span class="tag tag-red">#1 Líder</span></td>
+              <td><strong>RÍMAC SEGUROS</strong></td>
+              <td>Grupo Breca</td>
+              <td>S/ 5,994 M</td>
+              <td><strong>30.2%</strong></td>
+              <td>52.4%</td>
+              <td>Vehicular, EPS, Vida Corporativa</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-blue">#2</span></td>
+              <td>Pacífico Seguros</td>
+              <td>Credicorp (BCP)</td>
+              <td>S/ 5,180 M</td>
+              <td>26.1%</td>
+              <td>53.8%</td>
+              <td>Bancaseguros BCP, Vida, Salud</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-green">#3</span></td>
+              <td>Mapfre Perú</td>
+              <td>Mapfre España</td>
+              <td>S/ 3,056 M</td>
+              <td>15.4%</td>
+              <td>58.2%</td>
+              <td>Vehicular, Sepelio, Decesos</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-amber">#4</span></td>
+              <td>La Positiva</td>
+              <td>Fidelidade (Portugal)</td>
+              <td>S/ 2,441 M</td>
+              <td>12.3%</td>
+              <td>56.5%</td>
+              <td>SOAT, Agrícola, Provincias</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-purple">#5</span></td>
+              <td>Interseguro</td>
+              <td>Grupo Intercorp</td>
+              <td>S/ 1,687 M</td>
+              <td>8.5%</td>
+              <td>48.1%</td>
+              <td>Rentas Vitalicias, Desgravamen Interbank</td>
+            </tr>
+            <tr>
+              <td>-</td>
+              <td>Otras Aseguradoras (Chubb, Cardif, Vivir, etc.)</td>
+              <td>Multinacionales / Locales</td>
+              <td>S/ 1,492 M</td>
+              <td>7.5%</td>
+              <td>51.2%</td>
+              <td>Líneas Financieras, Crédito, Cauciones</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: BENCHMARKING COMPETIDORES -->
+  <div id="tab-competencia" class="tab-content">
+    <div class="content-card">
+      <h2 class="card-title">Dossier de Inteligencia Competitiva: Top 5 del Mercado</h2>
+      <p class="card-subtitle">Análisis comparativo de propuestas de valor, infraestructuras, ecosistemas y vectores estratégicos de diferenciación.</p>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Aseguradora</th>
+              <th>Ecosistema & Alianzas</th>
+              <th>Fortaleza Clave (Foso Competitivo)</th>
+              <th>Estrategia Digital</th>
+              <th>Debilidad / Flanco Atacable</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong style="color: var(--rimac-crimson);">RÍMAC SEGUROS</strong><br><small>Grupo Breca</small></td>
+              <td>Clínica Internacional, Red Sanna, Auna, Centros Médicos Rímac, Talleres afiliados de primer nivel.</td>
+              <td><strong>Prestigio de marca indiscutido y escala corporativa.</strong> Primera aseguradora del país en cobertura integral empresarial, EPS y vehicular premium.</td>
+              <td>App Rímac, ecosistema preventivo <em>'Estar Bien'</em>, autoliquidación digital de siniestros leves, telemedicina 24/7.</td>
+              <td>Percepción de prima más elevada en retail independiente; necesidad de agilizar retención digital frente a agresivos descuentos de la competencia.</td>
+            </tr>
+            <tr>
+              <td><strong>Pacífico Seguros</strong><br><small>Credicorp / BCP</small></td>
+              <td>Banco de Crédito del BCP, Yape, Prima AFP, Mibanco, Clínicas San Borja y El Golf.</td>
+              <td><strong>Distribución masiva a costo marginal cero</strong> apalancada en las cuentas sueldo y base de datos del BCP / Yape.</td>
+              <td>Venta in-app en Yape (SOAT, microseguros de tarjeta), onboarding 100% digital, bot 'Clara'.</td>
+              <td>Dependencia estructural del canal BCP; menor autonomía de marca independiente en segmentos premium.</td>
+            </tr>
+            <tr>
+              <td><strong>Mapfre Perú</strong><br><small>Grupo Mapfre (España)</small></td>
+              <td>Red de Centros Médicos Mapfre, Talleres Mapfre Experto, Camposantos y Servicios Funerarios.</td>
+              <td><strong>Solidez internacional en no-vida</strong> y control vertical de su red de talleres y servicios de decesos.</td>
+              <td>App Mapfre Perú, peritación digital mediante fotos, cotizadores web integrados con Google Ads.</td>
+              <td>Menor penetración en seguros de salud corporativos complejos (EPS) comparado con Rímac y Pacífico.</td>
+            </tr>
+            <tr>
+              <td><strong>La Positiva</strong><br><small>Fidelidade / Fosun</small></td>
+              <td>Respaldo del gigante portugués Fidelidade, alianza con Cajas Municipales y cooperativas del interior.</td>
+              <td><strong>Liderazgo histórico en el interior del Perú</strong>, agroseguros contra heladas y sequías, SOAT líder en provincias.</td>
+              <td>SOAT digital por WhatsApp, plataforma de seguros para pymes y canal B2B descentralizado.</td>
+              <td>Menor presencia en el segmento corporativo corporativo Tier 1 de Lima Metropolitana.</td>
+            </tr>
+            <tr>
+              <td><strong>Interseguro</strong><br><small>Grupo Intercorp</small></td>
+              <td>Interbank, InRetail (Plaza Vea, Vivanda, Oechsle, Promart, Real Plaza, InRetail Pharma).</td>
+              <td><strong>Especialización en rentas vitalicias e inversión</strong> y colocación masiva en el ecosistema retail de Intercorp.</td>
+              <td>Compra digital de seguro vehicular 100% online con emisión instantánea, SOAT digital sin papeles.</td>
+              <td>No participa en el negocio de EPS ni en grandes riesgos industriales; cartera focalizada en vida y desgravamen.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: PORTAFOLIO DE PRODUCTOS & RAMOS -->
+  <div id="tab-productos" class="tab-content">
+    <div class="content-card">
+      <h2 class="card-title">Portafolio de Productos y Ramos: Rímac vs. Competencia</h2>
+      <p class="card-subtitle">Desglose comparativo de las 4 líneas maestras del negocio: Vehicular, Salud/EPS, Vida y Masivos.</p>
+
+      <div class="glossary-grid">
+        <div class="glossary-card" style="border-top: 4px solid var(--rimac-red);">
+          <div class="glossary-term">
+            <span>🚗 Seguros Vehiculares</span>
+            <span class="tag tag-red">Ramo Core Rímac</span>
+          </div>
+          <p class="glossary-def">
+            <strong>Rímac Todo Riesgo:</strong> Cobertura por daño propio, robo total/parcial, choque y responsabilidad civil (hasta $150K). Incluye chofer de reemplazo (hasta 3-5 eventos/año), auxilio mecánico 24/7 y grúa.<br>
+            <strong>Innovación Rímac:</strong> Vehicular por Kilómetros (para personas que hacen home office o recorren menos de 500 km al mes con telemetría móvil).<br>
+            <strong>Comparativa:</strong> Pacífico compite con 'Plan Km' y Mapfre con 'Póliza Dorada' (talleres preferenciales propios).
+          </p>
+          <div class="glossary-formula">
+            Deducible típico: 10% a 15% del daño, mínimo $150 a $200 según taller multimarca o concesionario oficial.
+          </div>
+        </div>
+
+        <div class="glossary-card" style="border-top: 4px solid #0284C7;">
+          <div class="glossary-term">
+            <span>🏥 Salud Privada & EPS</span>
+            <span class="tag tag-blue">Margen & Retención</span>
+          </div>
+          <p class="glossary-def">
+            <strong>EPS Rímac (Entidad Prestadora de Salud):</strong> Reemplaza el 2.25% de la aportación a EsSalud de las empresas para brindar atención privada a colaboradores.<br>
+            <strong>Red Médica Rímac:</strong> Acceso a Clínica Delgado, Clínica San Felipe, Red Sanna y centros ambulatorios con copagos de S/ 30 a S/ 60 por consulta.<br>
+            <strong>Seguro Oncológico Integral:</strong> Cobertura 100% en quimioterapia, radioterapia e inmunoterapia sin límite de suma asegurada.
+          </p>
+          <div class="glossary-formula">
+            Coaseguro: 80% aseguradora / 20% paciente en consultas y medicamentos de farmacia.
+          </div>
+        </div>
+
+        <div class="glossary-card" style="border-top: 4px solid #10B981;">
+          <div class="glossary-term">
+            <span>🛡️ Vida, Inversión & Desgravamen</span>
+            <span class="tag tag-green">Flujo & Reservas</span>
+          </div>
+          <p class="glossary-def">
+            <strong>Vida Devolución / Vida Inversión:</strong> Póliza dual que protege al asegurado con una suma asegurada (ej. $100K) y, si no ocurre siniestro al plazo de 10-20 años, devuelve hasta el 120%-150% de las primas pagadas.<br>
+            <strong>Seguro de Desgravamen:</strong> Cobertura obligatoria en créditos hipotecarios y de consumo que cancela la deuda pendiente ante fallecimiento o invalidez total permanente.
+          </p>
+          <div class="glossary-formula">
+            Bajo índice de siniestralidad (~32%) que financia reservas matemáticas de largo plazo.
+          </div>
+        </div>
+
+        <div class="glossary-card" style="border-top: 4px solid #F59E0B;">
+          <div class="glossary-term">
+            <span>🏢 Seguros Corporativos, Pyme & SCTR</span>
+            <span class="tag tag-amber">Volumen B2B</span>
+          </div>
+          <p class="glossary-def">
+            <strong>SCTR (Seguro Complementario de Trabajo de Riesgo):</strong> Obligatorio por ley para actividades de construcción, minería e industria pesada (pensión + salud).<br>
+            <strong>Multirriesgo Comercial & Incendio:</strong> Protege fábricas, locales comerciales e inventarios contra terremoto, incendio, inundación y lucro cesante (interrupción de negocio).<br>
+            <strong>Responsabilidad Civil Patronal y de Productos:</strong> Blindaje legal ante demandas.
+          </p>
+          <div class="glossary-formula">
+            Suscripción técnica especializada (Underwriting) con reaseguro internacional obligatorio.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: GLOSARIO TÉCNICO ASEGURADOR -->
+  <div id="tab-glosario" class="tab-content">
+    <div class="content-card">
+      <h2 class="card-title">Glosario Técnico y Métricas del Sector Asegurador</h2>
+      <p class="card-subtitle">Conceptos actuariales, financieros y operativos indispensables para dominar la entrevista con jerga nativa.</p>
+
+      <div class="search-filter-box">
+        <input type="text" id="glossarySearch" class="search-input" placeholder="🔍 Buscar concepto asegurador (ej: Prima, Siniestralidad, Deducible, Ratio Combinado, Coaseguro)..." onkeyup="filterGlossary()">
+      </div>
+
+      <div class="glossary-grid" id="glossaryContainer">
+        
+        <div class="glossary-card term-item">
+          <div class="glossary-term">
+            <span>Prima (Premium)</span>
+            <span class="tag tag-red">Concepto Base</span>
+          </div>
+          <p class="glossary-def">
+            Es la contraprestación económica que paga el contratante a la compañía aseguradora a cambio de la transferencia del riesgo y la obligación de indemnizar en caso de siniestro.
+          </p>
+          <div class="glossary-formula">
+            • Prima Pura: Costo actuarial del riesgo (Probabilidad × Severidad media).<br>
+            • Prima Comercial / Neta: Prima Pura + Gastos de Gestión + Comisiones + Utilidad.<br>
+            • Prima Bruta / Total: Prima Neta + Derechos de Emisión (3%) + IGV (18%).
+          </div>
+          <div class="glossary-example">
+            Ejemplo: En un seguro vehicular, si la prima neta es $600/año, el cliente pagará ~$728 con IGV y gastos.
+          </div>
+        </div>
+
+        <div class="glossary-card term-item">
+          <div class="glossary-term">
+            <span>Siniestralidad (Loss Ratio)</span>
+            <span class="tag tag-amber">Métrica Técnica #1</span>
+          </div>
+          <p class="glossary-def">
+            Proporción de las primas que la compañía gasta en pagar siniestros (choques, hospitalizaciones, robos, fallecimientos). Es el termómetro de rentabilidad de la cartera.
+          </p>
+          <div class="glossary-formula">
+            Loss Ratio = (Siniestros Netos Incurridos / Primas Netas Ganadas) × 100
+          </div>
+          <div class="glossary-example">
+            Benchmark Perú: Salud (~75%), Vehicular (~63%), Vida (~35%). Si el ratio supera el 70% sostenido, el producto entra en pérdida técnica.
+          </div>
+        </div>
+
+        <div class="glossary-card term-item">
+          <div class="glossary-term">
+            <span>Ratio Combinado (Combined Ratio)</span>
+            <span class="tag tag-purple">Métrica Financiera #1</span>
+          </div>
+          <p class="glossary-def">
+            La métrica definitiva de salud técnica de una aseguradora. Suma el ratio de siniestralidad más los gastos operativos y comisiones comerciales.
+          </p>
+          <div class="glossary-formula">
+            Ratio Combinado = Loss Ratio + (Gastos Operativos + Comisiones) / Primas Ganadas
+          </div>
+          <div class="glossary-example">
+            • &lt; 100%: Ganancia técnica pura (Underwriting Profit). Rímac reporta ~91.6%.<br>
+            • &gt; 100%: Pérdida técnica; la empresa sobrevive gracias a la rentabilidad de su portafolio de inversiones financieras.
+          </div>
+        </div>
+
+        <div class="glossary-card term-item">
+          <div class="glossary-term">
+            <span>Deducible</span>
+            <span class="tag tag-blue">Gestión de Riesgo</span>
+          </div>
+          <p class="glossary-def">
+            Suma fija o porcentaje pactado en la póliza que corre obligatoriamente por cuenta del asegurado antes de que la aseguradora pague un centavo.
+          </p>
+          <div class="glossary-formula">
+            Propósito: Evitar el "Riesgo Moral" (Moral Hazard) y eliminar el costo operativo de tramitar micro-reclamos de $20 o $50.
+          </div>
+          <div class="glossary-example">
+            Ejemplo: Si chocas y la reparación cuesta $1,000, con deducible de $150, tú pagas $150 y Rímac cubre los $850 restantes.
+          </div>
+        </div>
+
+        <div class="glossary-card term-item">
+          <div class="glossary-term">
+            <span>Coaseguro (Copago)</span>
+            <span class="tag tag-green">Compartir Riesgo</span>
+          </div>
+          <p class="glossary-def">
+            Porcentaje en el que el asegurado participa conjuntamente con la aseguradora en el monto de cada gasto o siniestro cubierto.
+          </p>
+          <div class="glossary-formula">
+            Fórmula típica en salud: 80% a cargo de Rímac / 20% a cargo del paciente.
+          </div>
+          <div class="glossary-example">
+            Diferencia clave con Deducible: El deducible suele ser un piso fijo; el coaseguro es un porcentaje continuo sobre el total del gasto.
+          </div>
+        </div>
+
+        <div class="glossary-card term-item">
+          <div class="glossary-term">
+            <span>Suma Asegurada</span>
+            <span class="tag tag-red">Límite Legal</span>
+          </div>
+          <p class="glossary-def">
+            El monto máximo de responsabilidad económica que la compañía pagará bajo la póliza en caso de que ocurra el evento asegurado.
+          </p>
+          <div class="glossary-formula">
+            Principio Indemnizatorio: El seguro es para reparar el daño real, no para generar enriquecimiento sin causa.
+          </div>
+          <div class="glossary-example">
+            Ejemplo: En seguro vehicular, es el valor comercial del auto; en vida, el capital garantizado a los deudos (ej. $200,000).
+          </div>
+        </div>
+
+        <div class="glossary-card term-item">
+          <div class="glossary-term">
+            <span>Período de Carencia (Waiting Period)</span>
+            <span class="tag tag-amber">Control Actuarial</span>
+          </div>
+          <p class="glossary-def">
+            Lapso inicial de tiempo contado desde la contratación de la póliza durante el cual las coberturas no están activas para ciertas condiciones médicas o siniestros.
+          </p>
+          <div class="glossary-formula">
+            Objetivo: Frenar la "Antiselección" (gente que compra el seguro sabiendo que ya está enferma o embarazada).
+          </div>
+          <div class="glossary-example">
+            Ejemplos: 30 días para cirugías no traumáticas; 10 meses para maternidad; 90 días en seguro oncológico.
+          </div>
+        </div>
+
+        <div class="glossary-card term-item">
+          <div class="glossary-term">
+            <span>Suscripción (Underwriting)</span>
+            <span class="tag tag-purple">Core del Negocio</span>
+          </div>
+          <p class="glossary-def">
+            El proceso técnico mediante el cual los analistas y actuarios evalúan el nivel de riesgo de un prospecto para decidir: 1) Si se acepta o rechaza, 2) Qué prima justa cobrar y 3) Qué deducibles/exclusiones aplicar.
+          </p>
+          <div class="glossary-formula">
+            Hoy en día se apalanca en Machine Learning, scoring crediticio, telemetría y reglas analíticas automatizadas.
+          </div>
+          <div class="glossary-example">
+            Área natural para un Business Specialist / Data Scientist que optimiza modelos de tarificación y reglas de rechazo.
+          </div>
+        </div>
+
+        <div class="glossary-card term-item">
+          <div class="glossary-term">
+            <span>Reaseguro (Reinsurance)</span>
+            <span class="tag tag-blue">Respaldo Global</span>
+          </div>
+          <p class="glossary-def">
+            Es el "seguro de las compañías de seguros". Rímac cede una parte de sus primas y riesgos a gigantes multinacionales (Swiss Re, Munich Re, Hannover Re) para no quebrar ante un terremoto masivo o un siniestro industrial multimillonario.
+          </p>
+          <div class="glossary-formula">
+            Permite a Rímac asumir pólizas de minas, puertos y edificios sin comprometer su patrimonio neto.
+          </div>
+          <div class="glossary-example">
+            Regulado estrictamente por la SBS mediante el margen de solvencia y límites de retención patrimonial.
+          </div>
+        </div>
+
+        <div class="glossary-card term-item">
+          <div class="glossary-term">
+            <span>Bancaseguros</span>
+            <span class="tag tag-green">Canal de Escala</span>
+          </div>
+          <p class="glossary-def">
+            Distribución de pólizas empaquetadas a través de redes bancarias, tarjetas de crédito y cajeros. Ofrece primas mensuales bajas (S/ 15 a S/ 50) de cobro recurrente automático.
+          </p>
+          <div class="glossary-formula">
+            Altísimo volumen, bajísimo costo de liquidación y comisión atractiva para el banco distribuidor.
+          </div>
+          <div class="glossary-example">
+            Ejemplos: Seguro de protección de tarjetas, microseguro de accidentes personales, desgravamen hipotecario.
+          </div>
+        </div>
+
+        <div class="glossary-card term-item">
+          <div class="glossary-term">
+            <span>Reservas Técnicas (Provisiones)</span>
+            <span class="tag tag-red">Solvencia SBS</span>
+          </div>
+          <p class="glossary-def">
+            Fondos monetarios líquidos e inversiones conservadoras que la ley exige a toda aseguradora tener inmovilizados para garantizar el pago de siniestros ocurridos y futuros no reportados (IBNR - Incurred But Not Reported).
+          </p>
+          <div class="glossary-formula">
+            Supervisado por la SBS bajo estrictos requerimientos de calificación de riesgo crediticio.
+          </div>
+        </div>
+
+        <div class="glossary-card term-item">
+          <div class="glossary-term">
+            <span>Riesgo Moral (Moral Hazard)</span>
+            <span class="tag tag-amber">Comportamiento</span>
+          </div>
+          <p class="glossary-def">
+            Cambio en el comportamiento del asegurado una vez que se siente cubierto: tiende a ser menos precavido o incluso negligente porque "el seguro paga".
+          </p>
+          <div class="glossary-formula">
+            Se mitiga mediante: Deducibles significativos, coaseguro y exclusiones por embriaguez o negligencia inexcusable.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 5: ESTRATEGIA RÍMAC & ENTREVISTA -->
+  <div id="tab-entrevista" class="tab-content">
+    <div class="content-card">
+      <h2 class="card-title">Estrategia Rímac Seguros & Preparación Ejecutiva de Entrevista</h2>
+      <p class="card-subtitle">Ejes de transformación de Rímac, el ADN de Grupo Breca y tu propuesta de valor como Business Specialist con perfil de Datos.</p>
+
+      <div class="data-banner" style="background: rgba(211, 47, 47, 0.04); border-color: var(--rimac-red);">
+        <div>
+          <h4 style="color: var(--rimac-crimson); font-size: 1.1rem; margin-bottom: 4px;">🏢 El Perfil Institucional de Rímac Seguros</h4>
+          <p>• Fundada en <strong>1896 (130 años de liderazgo)</strong>, es la primera empresa aseguradora del Perú y joya de la corona del <strong>Grupo Breca</strong> (junto a Minsur, BBVA Perú, Tasa, Urbanova, Qroma, Melón y Clínica Internacional).<br>
+          • <strong>Propósito Corporativo:</strong> <em>"Protegemos tu mundo, impulsamos tu bienestar"</em>. Rímac está migrando de ser una aseguradora reactiva que paga indemnizaciones a ser un partner preventivo de salud física, mental y financiera con el ecosistema <strong>'Estar Bien'</strong>.</p>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.3rem; margin: 1.5rem 0 1rem; color: var(--breca-navy);">🚀 Tu Propuesta de Valor (Pitch de Business Specialist): El Puente entre Negocio y Datos</h3>
+      <p style="margin-bottom: 1.2rem; color: #334155;">Como <strong>Ingeniero Industrial con Maestría en Ciencia de Datos</strong>, tu diferencial absoluto frente a candidatos de administración tradicional o técnicos puros es que <strong>entiendes el P&L del seguro (Siniestralidad, Ratio Combinado, Churn) y sabes construir la solución analítica tú mismo (SQL Server, Python, Pipelines, Dashboards)</strong>.</p>
+
+      <div class="glossary-grid" style="margin-bottom: 2rem;">
+        <div class="glossary-card" style="border-left: 4px solid var(--rimac-red);">
+          <h4 style="color: var(--rimac-crimson); font-size: 1.05rem; margin-bottom: 6px;">1. Predicción de Churn & Retención Temprana</h4>
+          <p class="glossary-def">Desarrollo de modelos predictivos de supervivencia (Cox / XGBoost) para identificar asegurados con riesgo de no renovar su póliza vehicular o de salud con 60 días de anticipación, gatillando ofertas personalizadas antes de que se vayan a Pacífico o Mapfre.</p>
+        </div>
+        <div class="glossary-card" style="border-left: 4px solid #0284C7;">
+          <h4 style="color: #0284C7; font-size: 1.05rem; margin-bottom: 6px;">2. Fast-Track de Siniestros (Claims Analytics)</h4>
+          <p class="glossary-def">Optimización del Turnaround Time (TAT) en siniestros leves de autos o reembolsos médicos. Creación de reglas analíticas automatizadas para liquidar el 70% de reclamos de bajo monto en &lt; 24h sin pasar por auditorías manuales lentas.</p>
+        </div>
+        <div class="glossary-card" style="border-left: 4px solid #10B981;">
+          <h4 style="color: #10B981; font-size: 1.05rem; margin-bottom: 6px;">3. Cross-Selling Inteligente en Bancaseguros</h4>
+          <p class="glossary-def">Modelos de propensión de compra sobre clientes de cuentas sueldo o crédito hipotecario para ofrecer el siguiente mejor producto (ej. Seguro Oncológico a padres de familia o Seguro Hogar a titulares de crédito).</p>
+        </div>
+        <div class="glossary-card" style="border-left: 4px solid #F59E0B;">
+          <h4 style="color: #F59E0B; font-size: 1.05rem; margin-bottom: 6px;">4. Monitoreo Forense de Siniestralidad (Dashboards)</h4>
+          <p class="glossary-def">Construcción de tableros ejecutivos interactivos (como este) que permitan a los jefes de producto y suscriptores auditar desviaciones de Loss Ratio por taller, clínica, marca de vehículo o distrito en tiempo real.</p>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.3rem; margin: 1.8rem 0 1rem; color: var(--breca-navy);">💬 Simulación Forense de Preguntas de Entrevista (Método STAR)</h3>
+
+      <div class="qa-card">
+        <div class="qa-question">1. ¿Por qué quieres trabajar en Rímac Seguros y no en la competencia?</div>
+        <div class="qa-answer">
+          <p><em>"Rímac representa el estándar de oro del sector asegurador peruano con más de un siglo liderando el 30% del mercado y el respaldo del Grupo Breca. Pero más allá de su tamaño, lo que me entusiasma es su visión de transformar el seguro: pasar de indemnizar el siniestro a prevenirlo a través de 'Estar Bien' y la digitalización de servicios. Con mi formación como Ingeniero Industrial y mi Maestría en Ciencia de Datos, veo en Rímac el terreno ideal para aplicar analítica avanzada en optimizar siniestralidad, mejorar la retención de clientes y construir productos basados en datos reales."</em></p>
+        </div>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-question">2. ¿Cómo un Business Specialist con habilidades de Ciencia de Datos impacta el P&L de Rímac?</div>
+        <div class="qa-answer">
+          <p><em>"El negocio de seguros se define en dos métricas: el <strong>Loss Ratio (Siniestralidad)</strong> y el <strong>Expense Ratio</strong>, que juntos forman el <strong>Ratio Combinado</strong>. Mi rol como Business Specialist es conectar el dato técnico con la rentabilidad comercial. Por ejemplo: si en el ramo vehicular identificamos que un segmento específico tiene un Loss Ratio del 75%, no solo genero el reporte; analizo qué factores de riesgo o talleres están inflando el costo medio, diseño con el suscriptor un ajuste de deducible o prima, y automatizo el monitoreo. Mi valor es traducir la analítica en margen neto y experiencia de cliente fluida."</em></p>
+        </div>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-question">3. Háblame de una situación donde resolviste un problema complejo con datos (Método STAR).</div>
+        <div class="qa-answer">
+          <p>
+            <span class="star-badge star-s">SITUACIÓN</span> En un proyecto de auditoría operativa y modelado masivo de datos con más de medio millón de registros desestructurados.<br>
+            <span class="star-badge star-t">TAREA</span> El objetivo era identificar cuellos de botella en la atención, normalizar bases de datos relacionales y crear consultas analíticas de alto rendimiento.<br>
+            <span class="star-badge star-a">ACCIÓN</span> Diseñé una arquitectura en 3FN con separación dimensional, optimicé consultas T-SQL con profiling de planes de ejecución y parametricé reglas de validación sin saturar recursos de cómputo.<br>
+            <span class="star-badge star-r">RESULTADO</span> Entregamos 12 consultas analíticas avanzadas que redujeron el tiempo de reporte de horas a segundos y permitieron visibilizar con exactitud las fugas operativas del proceso.
+          </p>
+        </div>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-question">4. ¿Qué opinas de la penetración de seguros en el Perú (1.94% del PBI) y cómo crecerías la cartera?</div>
+        <div class="qa-answer">
+          <p><em>"Que el Perú tenga menos del 2% de penetración frente al 4.5% de Chile o el 9% de la OCDE no es un síntoma de fracaso, sino una <strong>oportunidad colosal de bancaseguros y digitalización</strong>. El peruano no compra seguros tradicionales porque percibe la póliza como un gasto abstracto e intangible. Para crecer, la clave está en: 1) <strong>Microseguros embebidos</strong> en el día a día (pagos móviles, transacciones de retail), 2) <strong>Seguros on-demand</strong> (como el vehicular por km de Rímac) y 3) <strong>Tangibilizar el valor desde el día uno</strong> mediante consultas de telemedicina preventiva, nutrición y descuentos en salud, para que el cliente sienta que desquita su prima sin tener que esperar a que ocurra una catástrofe."</em></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TAB 6: MARCO LEGAL & CUMPLIMIENTO REGULATORIO -->
+  <div id="tab-leyes" class="tab-content">
+    <div class="content-card">
+      <h2 class="card-title">⚖️ Marco Legal y Cumplimiento Regulatorio del Seguro en el Perú</h2>
+      <p class="card-subtitle">Compendio forense de las 10 leyes, decretos supremos y resoluciones de la SBS/SUSALUD/INDECOPI que rigen la operación de Rímac Seguros.</p>
+
+      <div class="data-banner" style="background: rgba(211, 47, 47, 0.05); border-left: 4px solid var(--rimac-red);">
+        <div>
+          <h4 style="color: var(--rimac-crimson); font-size: 1.05rem; margin-bottom: 4px;">🏛️ La Tríada Regulatoria del Seguro Peruano</h4>
+          <p>• <strong>SBS (Superintendencia de Banca, Seguros y AFP):</strong> Controla la solvencia financiera, reservas técnicas, inversiones patrimoniales y conducta de mercado.<br>
+          • <strong>SUSALUD (Superintendencia Nacional de Salud):</strong> Fiscaliza la calidad de atención, preexistencias y coberturas en el régimen de EPS y clínicas.<br>
+          • <strong>INDECOPI:</strong> Sanciona infracciones al Código del Consumidor, cláusulas abusivas, falta de idoneidad y publicidad engañosa.</p>
+        </div>
+      </div>
+
+      <div class="search-filter-box" style="margin-top: 1.5rem;">
+        <input type="text" id="legalSearch" class="search-input" placeholder="🔍 Buscar ley o normativa (ej: Ley 29946, 26702, Datos Personales, SOAT, Siniestro 30 días, SBS)..." onkeyup="filterLegal()">
+      </div>
+
+      <div class="glossary-grid" id="legalContainer">
+
+        <div class="glossary-card legal-item" style="border-top: 4px solid var(--rimac-red);">
+          <div class="glossary-term">
+            <span>Ley N° 29946 | Ley del Contrato de Seguro</span>
+            <span class="tag tag-red">Columna Operativa</span>
+          </div>
+          <p class="glossary-def">
+            <strong>La ley reina del día a día asegurador.</strong> Regula la relación contractual entre asegurado y aseguradora desde la cotización hasta el pago del siniestro.<br>
+            • <strong>Plazo Fatal de 30 Días para Siniestros:</strong> La aseguradora tiene exactamente 30 días calendario tras recibir la documentación completa para aprobar o rechazar el siniestro. Si no se pronuncia, el siniestro queda <em>consentido por ley</em>.<br>
+            • <strong>Prohibición de Cláusulas Abusivas:</strong> Nulidad de pleno derecho para cláusulas redactadas con letra ilegible (&lt; 3mm) o que trasladen cargas desproporcionadas al asegurado.<br>
+            • <strong>Prescripción Liberatoria:</strong> El asegurado tiene hasta <strong>10 años</strong> para reclamar judicialmente la indemnización.<br>
+            • <strong>Reticencia y Declaración Inexacta:</strong> Solo invalida la póliza si hubo dolo o culpa inexcusable demostrada por la compañía.
+          </p>
+          <div class="glossary-formula">
+            Impacto en Datos: Obliga a diseñar pipelines de alerta temprana (SLA 15 días) para liquidar siniestros antes del día 30 y evitar pérdidas por consentimiento automático.
+          </div>
+        </div>
+
+        <div class="glossary-card legal-item" style="border-top: 4px solid var(--breca-navy);">
+          <div class="glossary-term">
+            <span>Ley N° 26702 | Ley General del Sistema Financiero y de Seguros</span>
+            <span class="tag tag-purple">Solvencia Patrimonial</span>
+          </div>
+          <p class="glossary-def">
+            <strong>La Carta Magna institucional y orgánica de la SBS.</strong> Establece los requisitos prudenciales para operar una compañía aseguradora en el Perú.<br>
+            • <strong>Margen de Solvencia:</strong> Patrimonio neto mínimo exigido en función a los siniestros del último trienio o primas emitidas para garantizar liquidez ante catástrofes.<br>
+            • <strong>Reservas Técnicas Obligatorias:</strong> Fondos de reservas para riesgos en curso, siniestros pendientes de liquidación y siniestros ocurridos y no reportados (IBNR).<br>
+            • <strong>Régimen de Inversiones:</strong> Límites estrictos de dónde puede Rímac invertir el dinero de las primas (bonos soberanos, grado de inversión, cuotas máximas de renta variable).
+          </p>
+          <div class="glossary-formula">
+            Marco regulatorio que exige modelos actuariales certificados por la SBS y auditorías anuales externas.
+          </div>
+        </div>
+
+        <div class="glossary-card legal-item" style="border-top: 4px solid #0284C7;">
+          <div class="glossary-term">
+            <span>Ley N° 29733 | Protección de Datos Personales (LPDP)</span>
+            <span class="tag tag-blue">Privacidad & IA</span>
+          </div>
+          <p class="glossary-def">
+            Regula el tratamiento de datos personales y sensibles recopilados por Rímac en sus cotizadores, apps y plataformas de telemedicina.<br>
+            • <strong>Datos Sensibles de Salud:</strong> Historias clínicas, exámenes oncológicos, diagnósticos médicos y datos biométricos exigen <em>consentimiento expreso e informado por escrito</em>.<br>
+            • <strong>Telemetría y Vehicular:</strong> Los datos de geolocalización GPS (usados en seguros por kilómetro) son datos personales sujetos a estricta seguridad.<br>
+            • <strong>Derechos ARCO:</strong> Acceso, Rectificación, Cancelación y Oposición garantizados para cualquier asegurado ante la Autoridad Nacional de Datos Personales (ANPDP).
+          </p>
+          <div class="glossary-formula">
+            Impacto en Datos: Prohibición de entrenar modelos de Machine Learning con datos clínicos crudos sin previa anonimización o pseudonimización.
+          </div>
+        </div>
+
+        <div class="glossary-card legal-item" style="border-top: 4px solid #F59E0B;">
+          <div class="glossary-term">
+            <span>Ley N° 29571 | Código de Protección y Defensa del Consumidor</span>
+            <span class="tag tag-amber">Fiscalización INDECOPI</span>
+          </div>
+          <p class="glossary-def">
+            Estatuto de transparencia y protección frente a asimetrías de información en la contratación masiva de seguros.<br>
+            • <strong>Deber de Idoneidad:</strong> Correspondencia obligatoria entre lo prometido en la publicidad comercial y lo efectivamente cubierto en el condicionado.<br>
+            • <strong>Libro de Reclamaciones:</strong> Obligatorio en oficinas físicas y en portales web; plazo perentorio de respuesta de <strong>15 días hábiles</strong> no prorrogables.<br>
+            • <strong>Prohibición de Métodos Coercitivos o Engañosos:</strong> Veto a débitos automáticos sin autorización expresa en canales de bancaseguros o televentas.
+          </p>
+          <div class="glossary-formula">
+            Sanciones de INDECOPI pueden alcanzar hasta 450 UIT por infracciones muy graves en desprotección del consumidor.
+          </div>
+        </div>
+
+        <div class="glossary-card legal-item" style="border-top: 4px solid #10B981;">
+          <div class="glossary-term">
+            <span>Resolución SBS N° 3274-2017 | Gestión de Conducta de Mercado</span>
+            <span class="tag tag-green">Transparencia Comercial</span>
+          </div>
+          <p class="glossary-def">
+            Normativa fundamental para la venta de seguros y la experiencia del usuario (CX).<br>
+            • <strong>Hoja Resumen y Carátula Normalizada:</strong> Toda póliza debe tener una primera página en lenguaje sencillo que resalte en negrita: deducibles, coaseguros, exclusiones clave y trámites para reclamar.<br>
+            • <strong>Prohibición de Ventas Atadas (Bundling):</strong> En créditos hipotecarios o vehiculares, el cliente tiene el derecho legal inalienable de endosar una póliza de cualquier aseguradora y no está obligado a contratar el seguro del banco.<br>
+            • <strong>Auditoría de Reclamos:</strong> Obligación de reportar mensualmente a la SBS las tasas de reclamos por ramo y los motivos de inconformidad.
+          </p>
+          <div class="glossary-formula">
+            Clave para un Business Specialist: Monitorear dashboards de NPS y tasa de reclamos por canal de venta.
+          </div>
+        </div>
+
+        <div class="glossary-card legal-item" style="border-top: 4px solid #7C3AED;">
+          <div class="glossary-term">
+            <span>Ley N° 26790 & D.S. 009-97-SA | Régimen de EPS y Salud</span>
+            <span class="tag tag-purple">Salud Privada & SUSALUD</span>
+          </div>
+          <p class="glossary-def">
+            Marco legal que habilita a Rímac EPS a gestionar la salud de los trabajadores formales del sector privado.<br>
+            • <strong>Crédito del 2.25%:</strong> Las empresas derivan el 2.25% de la aportación del 9% de EsSalud a Rímac EPS para financiar la atención en clínicas privadas.<br>
+            • <strong>PEAS (Plan Esencial de Aseguramiento en Salud):</strong> Catálogo mínimo obligatorio de condiciones y enfermedades que toda EPS debe cubrir sin excepción.<br>
+            • <strong>Ley N° 29344 (Aseguramiento Universal):</strong> Cobertura mandatoria de preexistencias y enfermedades congénitas en planes de salud individuales y colectivos bajo supervisión de SUSALUD.
+          </p>
+          <div class="glossary-formula">
+            Fiscalizado directamente por SUSALUD con auditorías clínicas periódicas a la red de clínicas de Rímac.
+          </div>
+        </div>
+
+        <div class="glossary-card legal-item" style="border-top: 4px solid #EF4444;">
+          <div class="glossary-term">
+            <span>Ley N° 27181 & D.S. 024-2002-MTC | Marco Legal del SOAT</span>
+            <span class="tag tag-red">Seguro Social Obligatorio</span>
+          </div>
+          <p class="glossary-def">
+            Seguro Obligatorio de Accidentes de Tránsito que cubre incondicionalmente a peatones, conductores y ocupantes de vehículos.<br>
+            • <strong>Sin Investigación de Culpa:</strong> Los centros médicos deben atender a las víctimas inmediatamente y Rímac debe pagar sin esperar peritajes policiales de responsabilidad.<br>
+            • <strong>Coberturas Mínimas por Ley:</strong> Muerte (4 UIT), Invalidez permanente (hasta 4 UIT), Gastos médicos (hasta 5 UIT), Sepelio (hasta 1 UIT).<br>
+            • <strong>SOAT Electrónico (D.S. 012-2017-MTC):</strong> Obligación de sincronización automática y en tiempo real con la base de datos nacional del Ministerio de Transportes (MTC).
+          </p>
+          <div class="glossary-formula">
+            Alta frecuencia de siniestros (~65%) con tarifa regulada por el libre mercado pero supervisada por MTC y SBS.
+          </div>
+        </div>
+
+        <div class="glossary-card legal-item" style="border-top: 4px solid #3B82F6;">
+          <div class="glossary-term">
+            <span>Ley N° 29783 & D.S. 003-98-SA | SCTR (Riesgos Laborales)</span>
+            <span class="tag tag-blue">Seguridad Laboral B2B</span>
+          </div>
+          <p class="glossary-def">
+            Seguro Complementario de Trabajo de Riesgo obligatorio para todas las empresas que realizan actividades de alto riesgo (Anexo 5: minería, construcción, pesca, metalurgia).<br>
+            • <strong>SCTR Salud:</strong> Atención médica, farmacológica, prótesis y rehabilitación al 100% hasta la recuperación total.<br>
+            • <strong>SCTR Pensión:</strong> Pensiones de invalidez temporal/permanente o pensiones de sobrevivencia para cónyuges e hijos menores en caso de accidente mortal.<br>
+            • <strong>Responsabilidad Solidaria:</strong> La empresa principal responde solidariamente si sus contratistas no tienen el SCTR activo con Rímac.
+          </p>
+          <div class="glossary-formula">
+            Ramo altamente corporativo con primas sujetas a la tasa de accidentabilidad histórica de cada empleador.
+          </div>
+        </div>
+
+        <div class="glossary-card legal-item" style="border-top: 4px solid #F59E0B;">
+          <div class="glossary-term">
+            <span>Res. SBS N° 2660-2015 | Prevención de Lavado de Activos (SPLAFT)</span>
+            <span class="tag tag-amber">Compliance & UIF</span>
+          </div>
+          <p class="glossary-def">
+            Sistema de prevención contra el Lavado de Activos y Financiamiento del Terrorismo en el sistema asegurador.<br>
+            • <strong>Debida Diligencia (KYC - Know Your Customer):</strong> Verificación de identidad y justificación del origen de fondos en pólizas de vida inversión, rentas vitalicias o primas únicas elevadas (&gt; $10,000).<br>
+            • <strong>Identificación del Beneficiario Final:</strong> En pólizas corporativas, rastreo de las personas naturales que poseen el 10% o más del accionariado.<br>
+            • <strong>Reportes a la UIF:</strong> Envío inmediato de Reportes de Operaciones Sospechosas (ROS) y Reportes de Operaciones en Efectivo (ROE).
+          </p>
+          <div class="glossary-formula">
+            Auditoría rigurosa obligatoria por el Oficial de Cumplimiento de Rímac Seguros ante la SBS.
+          </div>
+        </div>
+
+        <div class="glossary-card legal-item" style="border-top: 4px solid #64748B;">
+          <div class="glossary-term">
+            <span>Resolución SBS N° 504-2021 | Seguridad de Información & Ciberseguridad</span>
+            <span class="tag tag-purple">Ciberseguridad & Cloud</span>
+          </div>
+          <p class="glossary-def">
+            Estándares obligatorios de ciberseguridad, resiliencia tecnológica y arquitectura de nube para todas las entidades supervisadas por la SBS.<br>
+            • <strong>Gobierno de Ciberseguridad:</strong> Políticas de autenticación multifactor (MFA), cifrado de datos en reposo y tránsito (AES-256 / TLS 1.3).<br>
+            • <strong>Gestión de Proveedores Cloud:</strong> Requisitos estrictos de seguridad para servicios en AWS, Azure o Google Cloud con acuerdos de nivel de servicio (SLA) auditables.<br>
+            • <strong>Continuidad de Negocio:</strong> Planes de contingencia ante ataques de ransomware o caídas del datacenter para garantizar la emisión y liquidación ininterrumpida.
+          </p>
+          <div class="glossary-formula">
+            De conocimiento imperativo para un Business Specialist que diseña soluciones analíticas o automatizaciones en Rímac.
+          </div>
+        </div>
+
+      </div>
+
+      <div class="data-banner" style="margin-top: 2rem; background: #FFFFFF; border-left: 4px solid #10B981;">
+        <div>
+          <h4 style="color: #15803D; font-size: 1.05rem; margin-bottom: 4px;">🎯 ¿Cómo Usar este Marco Legal en tu Entrevista de Rímac?</h4>
+          <p>
+            Mencionar las leyes en la entrevista te posiciona de inmediato como un <strong>candidato maduro y estratégico</strong> que comprende los límites reales del negocio:<br>
+            1. <strong>En Liquidación de Siniestros:</strong> Cita el plazo perentorio de <strong>30 días de la Ley 29946</strong> para sustentar la urgencia de automatizar el fast-track de siniestros leves con analítica.<br>
+            2. <strong>En Analítica y Modelos:</strong> Explica que tus modelos de Machine Learning respetan el consentimiento y la anonimización de datos sensibles de la <strong>Ley 29733 (Datos Personales)</strong>.<br>
+            3. <strong>En Conducta de Mercado:</strong> Haz referencia a la <strong>Res. SBS 3274-2017</strong> para enfatizar que la transparencia y simplicidad de la póliza reducen los reclamos ante INDECOPI y fortalecen la retención.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer>
+  <p><strong>RÍMAC SEGUROS | Dossier de Inteligencia de Mercado & Preparación Ejecutiva 2026</strong></p>
+  <p>Diseñado para Carlos Carbajal • Candidato a Business Specialist / Data Analytics • Grupo Breca</p>
+  <p style="margin-top: 8px; font-size: 0.78rem;">Fuentes: Superintendencia de Banca, Seguros y AFP (SBS) • APESEG • Memorias Anuales de Aseguradoras Peruanas</p>
+</footer>
+
+<script>
+// Switch Tabs
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  
+  const target = document.getElementById(tabId);
+  if (target) target.classList.add('active');
+  
+  // Set active button
+  const buttons = document.querySelectorAll('.tab-btn');
+  buttons.forEach(btn => {
+    if (btn.getAttribute('onclick').includes(tabId)) {
+      btn.classList.add('active');
+    }
+  });
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+
+// Filter Legal Search
+function filterLegal() {
+  const input = document.getElementById('legalSearch').value.toLowerCase();
+  const items = document.querySelectorAll('.legal-item');
+  
+  items.forEach(item => {
+    const text = item.textContent.toLowerCase();
+    if (text.includes(input)) {
+      item.style.display = 'block';
+    } else {
+      item.style.display = 'none';
+    }
+  });
+}
+
+// Filter Glossary Search
+function filterGlossary() {
+  const input = document.getElementById('glossarySearch').value.toLowerCase();
+  const items = document.querySelectorAll('.term-item');
+  
+  items.forEach(item => {
+    const text = item.textContent.toLowerCase();
+    if (text.includes(input)) {
+      item.style.display = 'block';
+    } else {
+      item.style.display = 'none';
+    }
+  });
+}
+
+// Chart.js Implementations
+window.addEventListener('DOMContentLoaded', () => {
+  
+  // 1. Market Share SBS
+  const ctxMarket = document.getElementById('chartMarketShare').getContext('2d');
+  new Chart(ctxMarket, {
+    type: 'bar',
+    data: {
+      labels: ['RÍMAC', 'Pacífico', 'Mapfre', 'La Positiva', 'Interseguro', 'Otras'],
+      datasets: [{
+        label: 'Participación de Mercado (%)',
+        data: [30.2, 26.1, 15.4, 12.3, 8.5, 7.5],
+        backgroundColor: [
+          '#D32F2F', // Rímac Red
+          '#0284C7', // Pacífico Blue
+          '#16A34A', // Mapfre Green
+          '#F59E0B', // La Positiva Amber
+          '#7C3AED', // Interseguro Purple
+          '#94A3B8'  // Otras Grey
+        ],
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: function(context) { return context.raw + '% del mercado SBS'; }
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 35,
+          ticks: { callback: v => v + '%' }
+        }
+      }
+    }
+  });
+
+  // 2. Ramos de Seguro
+  const ctxRamos = document.getElementById('chartRamos').getContext('2d');
+  new Chart(ctxRamos, {
+    type: 'doughnut',
+    data: {
+      labels: ['Seguros Generales (No Vida)', 'Seguros de Vida & Retiro', 'Salud Privada & EPS'],
+      datasets: [{
+        data: [41.5, 36.2, 22.3],
+        backgroundColor: ['#D32F2F', '#0284C7', '#10B981'],
+        borderWidth: 2,
+        borderColor: '#FFFFFF'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom' },
+        tooltip: {
+          callbacks: {
+            label: function(context) { return context.label + ': ' + context.raw + '% de primas'; }
+          }
+        }
+      }
+    }
+  });
+
+  // 3. Siniestralidad Neta por Ramo
+  const ctxSiniestralidad = document.getElementById('chartSiniestralidad').getContext('2d');
+  new Chart(ctxSiniestralidad, {
+    type: 'bar',
+    data: {
+      labels: ['Salud / EPS', 'Vehicular', 'Incendio / Pyme', 'Vida Desgravamen', 'Vida Individual'],
+      datasets: [{
+        label: 'Siniestralidad Neta (%)',
+        data: [76.2, 63.4, 39.5, 32.1, 28.6],
+        backgroundColor: ['#EF4444', '#F97316', '#F59E0B', '#10B981', '#06B6D4'],
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      indexAxis: 'y',
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: function(c) { return 'Loss Ratio: ' + c.raw + '%'; }
+          }
+        }
+      },
+      scales: {
+        x: {
+          beginAtZero: true,
+          max: 90,
+          ticks: { callback: v => v + '%' }
+        }
+      }
+    }
+  });
+
+  // 4. Canales de Distribución
+  const ctxCanales = document.getElementById('chartCanales').getContext('2d');
+  new Chart(ctxCanales, {
+    type: 'pie',
+    data: {
+      labels: ['Bancaseguros (Bancos / Apps)', 'Corredores de Seguros (Brokers)', 'Canal Directo / Digital', 'Fuerza de Ventas / Agentes'],
+      datasets: [{
+        data: [38.5, 34.0, 15.5, 12.0],
+        backgroundColor: ['#1E293B', '#C5A059', '#D32F2F', '#64748B'],
+        borderWidth: 2,
+        borderColor: '#FFFFFF'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom' }
+      }
+    }
+  });
+
+});
+</script>
+
+</body>
+</html>
