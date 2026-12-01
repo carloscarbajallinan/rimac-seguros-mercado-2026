@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Análisis Forense Entrevista 3 — Rímac Seguros (Antonio Torre)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', sans-serif; background-color: #0b1120; color: #e2e8f0; }
+    .glass { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(51, 65, 85, 0.8); backdrop-filter: blur(10px); }
+    .tab-btn.active { background: #e11d48; color: #fff; border-color: #e11d48; }
+    .score-pill { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- Header -->
+  <header class="border-b border-slate-800 bg-slate-950/90 sticky top-0 z-30 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-rose-400">
+          <span>Rímac Seguros · Business Process Specialist</span>
+          <span>•</span>
+          <span>Entrevista 3 (01 Dic 2026 · 67.94 min)</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold text-white mt-1">
+          Auditoría Forense por Etapas, Preguntas y Skills
+        </h1>
+        <p class="text-xs text-slate-400 mt-0.5">
+          Entrevistador: <strong class="text-slate-200">Antonio Torre Flores</strong> (Master de Procesos — UNI) · Audio: <code>rimac_3_antonio_flores.m4a</code>
+        </p>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="text-right">
+          <div class="text-xs text-slate-400 uppercase font-semibold">Score Global Realista</div>
+          <div class="text-3xl font-black text-amber-400 score-pill">73 <span class="text-base font-semibold text-slate-400">/ 100</span></div>
+        </div>
+        <div class="px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-bold">
+          Aprobado Raspando / Decisión Apretada
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-3 flex overflow-x-auto no-scrollbar gap-2">
+      <button onclick="switchTab('global')" id="btn-global" class="tab-btn active shrink-0 px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-700 text-slate-300 hover:bg-slate-800 transition">1. Global &amp; 6 Variables</button>
+      <button onclick="switchTab('preguntas')" id="btn-preguntas" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-700 text-slate-300 hover:bg-slate-800 transition">2. Etapas &amp; Preguntas (7)</button>
+      <button onclick="switchTab('skills')" id="btn-skills" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-700 text-slate-300 hover:bg-slate-800 transition">3. Skills &amp; Brechas</button>
+      <button onclick="switchTab('plan')" id="btn-plan" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-700 text-slate-300 hover:bg-slate-800 transition">4. Qué Seguir / Corregir</button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 mt-6 space-y-6">
+
+    <!-- TAB 1: GLOBAL -->
+    <section id="tab-global" class="space-y-6">
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3" id="global-kpi-cards"></div>
+
+      <!-- Charts Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="glass rounded-2xl p-5">
+          <h2 class="text-sm font-bold text-white uppercase tracking-wider mb-1">Radar de 6 Dimensiones Evaluadas</h2>
+          <p class="text-xs text-slate-400 mb-4">Promedio ponderado en toda la entrevista (escala 0–10).</p>
+          <div class="h-72 flex items-center justify-center">
+            <canvas id="radarChart"></canvas>
+          </div>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <h2 class="text-sm font-bold text-white uppercase tracking-wider mb-1">Desempeño por Etapa / Pregunta</h2>
+          <p class="text-xs text-slate-400 mb-4">Comparativa de score promedio por bloque cronológico.</p>
+          <div class="h-72">
+            <canvas id="stageBarChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Executive Verdict & Time Allocation -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 glass rounded-2xl p-5 space-y-3">
+          <h2 class="text-sm font-bold text-white uppercase tracking-wider">Lectura Ejecutiva Realista</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            La entrevista tuvo dos caras muy marcadas. En <strong class="text-emerald-400">impacto de negocio, lectura política (Front vs. Back) y preguntas de cierre</strong> estuviste a nivel Senior/Lead (lograste incluso que Antonio reconociera una oportunidad de automatización en los pedidos BAU). Sin embargo, <strong class="text-rose-400">perdiste puntos críticos</strong> en dos frentes que un Master de Procesos UNI evalúa con lupa:
+          </p>
+          <ul class="text-sm text-slate-300 space-y-2 list-disc pl-5">
+            <li><strong>Falta de método formal para definir el TO-BE:</strong> Antonio te repreguntó <strong>3 veces</strong> (<code>42:18</code>, <code>46:53</code>, <code>48:35</code>) cómo diseñas objetivamente el proceso futuro. Llegaste a dar un ejemplo de Base de Datos (diagrama Entidad-Relación) y te corrigió en vivo.</li>
+            <li><strong>Síntesis y filtro ejecutivo:</strong> En <code>04:21</code> te pidió expresamente <em>"40 minutos máximo, sé muy conciso"</em>. La sesión llegó a <strong>67.94 min</strong> y en tu presentación incluiste temas personales fuera de contexto corporativo (bajar de peso, religión católica, vivir con tus padres).</li>
+          </ul>
+        </div>
+        <div class="glass rounded-2xl p-5 space-y-3">
+          <h2 class="text-sm font-bold text-white uppercase tracking-wider">Distribución del Tiempo (67.9 min)</h2>
+          <div id="time-bars" class="space-y-2.5 text-xs"></div>
+          <div class="pt-2 border-t border-slate-800 text-xs text-slate-400">
+            <span class="text-amber-400 font-semibold">Meta pedida por Antonio:</span> 40 min máx.<br/>
+            <span class="text-rose-400 font-semibold">Real ejecutado:</span> 63.7 min efectivos (+59% sobre meta).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: POR PREGUNTA / ETAPA -->
+    <section id="tab-preguntas" class="hidden space-y-4">
+      <div class="glass rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm font-bold text-white">Evaluación Detallada por Etapa y Pregunta</h2>
+          <p class="text-xs text-slate-400">Cada bloque mide las 6 variables con evidencia textual y timestamps exactos de <code>transcripcion_completa_rimac_3.txt</code>.</p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="filterQuestions('all')" class="q-filter px-3 py-1 rounded text-xs font-semibold bg-slate-800 text-white border border-slate-600">Todas (7)</button>
+          <button onclick="filterQuestions('high')" class="q-filter px-3 py-1 rounded text-xs font-semibold bg-slate-900 text-emerald-400 border border-slate-700">Fuertes (≥ 7.5)</button>
+          <button onclick="filterQuestions('low')" class="q-filter px-3 py-1 rounded text-xs font-semibold bg-slate-900 text-rose-400 border border-slate-700">Críticas (&lt; 7.5)</button>
+        </div>
+      </div>
+      <div id="questions-container" class="space-y-4"></div>
+    </section>
+
+    <!-- TAB 3: SKILLS AUDIT -->
+    <section id="tab-skills" class="hidden space-y-6">
+      <div class="glass rounded-2xl p-5">
+        <h2 class="text-sm font-bold text-white uppercase tracking-wider mb-1">¿Comunicaste tus Skills Necesarios según la Pauta?</h2>
+        <p class="text-xs text-slate-400 mb-4">Cruce entre los conocimientos que exige el rol de Business Process Specialist (y la pauta que marcó Antonio) vs. lo que realmente dijiste en el audio.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+            <div class="text-xs font-bold text-emerald-400 uppercase">Comunicados con Éxito</div>
+            <div class="text-2xl font-black text-white mt-1">5 / 12</div>
+            <p class="text-xs text-slate-300 mt-1">AS-IS, Low-code (Kissflow), SQL/Oracle, Gestión del Cambio (Sponsors/Champions), HITL.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30">
+            <div class="text-xs font-bold text-amber-400 uppercase">Comunicados a Medias</div>
+            <div class="text-2xl font-black text-white mt-1">3 / 12</div>
+            <p class="text-xs text-slate-300 mt-1">Process Mining, Gobierno/Seguridad IA, Business Case (solo por repregunta).</p>
+          </div>
+          <div class="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30">
+            <div class="text-xs font-bold text-rose-400 uppercase">Omitidos o Fallidos (Tenías el skill)</div>
+            <div class="text-2xl font-black text-white mt-1">4 / 12</div>
+            <p class="text-xs text-slate-300 mt-1">Rappi LATAM/Snowflake, Agente SEACE (95%), Metodología formal TO-BE, Priorización RICE/WSJF.</p>
+          </div>
+        </div>
+        <div class="hidden md:block overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-700 text-slate-400 uppercase">
+                <th class="py-2.5 pr-4">Skill / Conocimiento Esperado</th>
+                <th class="py-2.5 pr-4">Estado en Entrevista</th>
+                <th class="py-2.5 pr-4">Evidencia en Audio</th>
+                <th class="py-2.5">Qué faltó decir (que SÍ tienes)</th>
+              </tr>
+            </thead>
+            <tbody id="skills-table-body" class="divide-y divide-slate-800 text-slate-300"></tbody>
+          </table>
+        </div>
+        <div id="skills-mobile-cards" class="md:hidden space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ACTION PLAN -->
+    <section id="tab-plan" class="hidden space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass rounded-2xl p-5 border-t-4 border-t-emerald-500 space-y-3">
+          <h2 class="text-sm font-bold text-emerald-400 uppercase">✅ Qué Seguir Haciendo</h2>
+          <ul class="text-xs text-slate-300 space-y-2.5 list-disc pl-4 leading-relaxed">
+            <li><strong>Preguntas estratégicas al cierre:</strong> Preguntar por el ingreso (11 dic), expectativas día 1 y pedidos BAU fue tu mejor momento (<code>58:14–67:15</code>).</li>
+            <li><strong>Hablar con dólares y tiempos reales:</strong> USD 200K + USD 50K en Nettalco y 1 mes → 2 semanas con Kissflow generan confianza inmediata.</li>
+            <li><strong>Visión de cambio cultural:</strong> Aclarar que no todo es tecnología y proponer Sponsors + Champions internos.</li>
+            <li><strong>Cuestionar el KPI correcto:</strong> Proponer medir siniestralidad (pagos/primas) en vez de solo % de aprobación del agente.</li>
+          </ul>
+        </div>
+
+        <div class="glass rounded-2xl p-5 border-t-4 border-t-amber-500 space-y-3">
+          <h2 class="text-sm font-bold text-amber-400 uppercase">🔧 Qué Debes Mejorar Ya</h2>
+          <ul class="text-xs text-slate-300 space-y-2.5 list-disc pl-4 leading-relaxed">
+            <li><strong>Memorizar un método duro de diseño TO-BE:</strong> Segmentación Riesgo vs. Complejidad (STP / IA+HITL / Back) + Simulación de escenarios (TMO, costo, error) + Business Case.</li>
+            <li><strong>Elegir tus casos más potentes:</strong> Si te piden IA, cuenta <strong>SEACE (100–300 TDRs/día, 95%)</strong> o <strong>ENEL (+100 ramas)</strong>, no un colegio. Si te piden datos, cuenta <strong>Rappi Snowflake (+2% revenue)</strong>.</li>
+            <li><strong>Vocabulario de Gobierno IA:</strong> Cita explícitamente <code>Groundedness</code>, <code>Concept Drift</code>, <code>P95</code>, <code>Ley 29733</code> y <code>SBS 5060-2018</code>.</li>
+            <li><strong>Estudiar ACORD:</strong> Antonio reveló que Rímac estandariza procesos bajo el framework <strong>ACORD</strong>. Léelo antes de la siguiente ronda o ingreso.</li>
+          </ul>
+        </div>
+
+        <div class="glass rounded-2xl p-5 border-t-4 border-t-rose-500 space-y-3">
+          <h2 class="text-sm font-bold text-rose-400 uppercase">🚫 Qué NO Volver a Hacer</h2>
+          <ul class="text-xs text-slate-300 space-y-2.5 list-disc pl-4 leading-relaxed">
+            <li><strong>Cero vida privada innecesaria en el pitch:</strong> Nunca más digas <em>"quiero bajar de peso"</em>, <em>"soy católico"</em> o <em>"vivo con mis papás"</em> (<code>07:16–08:40</code>).</li>
+            <li><strong>No mezclar Base de Datos con Procesos:</strong> Jamás respondas cómo diseñar un proceso TO-BE explicando un diagrama Entidad-Relación (<code>48:35</code>).</li>
+            <li><strong>No cerrar minimizándote:</strong> Evita frases como <em>"mis implementaciones aún no han tenido ese nivel, estoy aprendiendo"</em> (<code>57:38</code>).</li>
+            <li><strong>No ignorar la regla de tiempo:</strong> Si piden síntesis y 40 min máx (<code>04:21</code>), corta el pitch a 90 segundos exactos.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const VARIABLES = [
+      { key: 'lexico', label: 'Léxico Técnico', score: 7.4, desc: 'Usaste AS-IS/TO-BE, HITL, APIs, Low-code, determinismo; faltó RICE, WSJF, ACORD, Groundedness, SBS 5060.' },
+      { key: 'rapidez', label: 'Rapidez / Síntesis', score: 5.5, desc: 'Se pidió 40 min máx y síntesis (04:21). Duró 67.9 min con varios rodeos en bloques 1, 2 y 5.' },
+      { key: 'elocuencia', label: 'Elocuencia y Claridad', score: 6.8, desc: 'Buen tono conversacional y empatía, pero con muletillas y transiciones largas al buscar palabras.' },
+      { key: 'criterio', label: 'Criterio Lógico / Negocio', score: 8.1, desc: 'Excelente lectura de Front vs. Back, barreras reales vs. ficticias, siniestralidad y pedidos BAU.' },
+      { key: 'alineacion', label: 'Acorde a la Pregunta', score: 6.6, desc: 'En el caso TO-BE te desviaste 3 veces y diste un ejemplo de BD; en el resto sí contestaste bien.' },
+      { key: 'impacto', label: 'Impacto Cuantificado', score: 8.2, desc: 'Muy sólido en Nettalco (USD 200K/50K, 1m→2s) y Colegio (3-4h/día); faltó citar Rappi Snowflake.' }
+    ];
+
+    const QUESTIONS = [
+      {
+        id: 1,
+        stage: 'Etapa 1 · Apertura & Pitch',
+        time: '04:28 – 09:22 (4m 54s)',
+        question: 'Preséntate en 5 min: quién es Carlos (persona y profesional), educación y qué te atrae de Rímac.',
+        avg: 6.2,
+        scores: { lexico: 6.5, rapidez: 5.0, elocuencia: 6.0, criterio: 6.5, alineacion: 7.0, impacto: 6.0 },
+        good: 'Buen resumen de trayectoria (Consultoría → Rappi → Laraigo), mención de Maestría ULima y conexión de Rímac como líder con potencial en IA.',
+        bad: 'Incluiste datos personales que restan nivel ejecutivo: "mi foco es bajar de peso" (07:21), "soy católico" (08:21), "vivo con mi papá y mamá" (07:44). Omitiste tus cifras estrella (USD 200K, +2% Rappi, 95% SEACE) en el pitch.',
+        quote: '"Soy una persona que ahora está enfocada en su salud, hago bastante deporte, mi foco es bajar un poco de peso... Soy católico." (07:16–08:23)'
+      },
+      {
+        id: 2,
+        stage: 'Etapa 2 · Experiencia Procesos',
+        time: '09:27 – 13:16 (3m 49s)',
+        question: 'Cuéntame tu experiencia más relevante en transformación de procesos, tu rol y resultados/beneficios.',
+        avg: 8.3,
+        scores: { lexico: 8.0, rapidez: 7.5, elocuencia: 7.8, criterio: 8.8, alineacion: 9.0, impacto: 9.0 },
+        good: 'Caso Nettalco muy sólido: mapeo de timestamps, 3 focos de dolor, evaluación impacto/costo y cifras exactas: USD 200K en compras, USD 50K en mantenimiento y reducción de 1 mes a 2 semanas con Kissflow. Gran insight sobre cultura vs. tecnología.',
+        bad: 'Pudiste estructurarlo explícitamente con metodología (VSM / Brown Paper / Business Case) desde el inicio para sonar aún más metódico.',
+        quote: '"Logré 200 mil dólares de ahorro en compras... 50 mil dólares en mantenimiento e implementé Kissflow reduciendo de un mes a dos semanas." (11:54–12:34)'
+      },
+      {
+        id: 3,
+        stage: 'Etapa 3 · Profundización Técnica',
+        time: '13:16 – 18:45 (5m 29s)',
+        question: '¿Cómo fue el workflow low-code en Kissflow (adopción/administración) y qué herramientas usaste en el Process Mining?',
+        avg: 7.6,
+        scores: { lexico: 7.8, rapidez: 6.5, elocuencia: 7.2, criterio: 8.2, alineacion: 8.0, impacto: 7.8 },
+        good: 'Excelente explicación de cómo resolviste la falta de diccionario de datos en Oracle (variables tipo "j3") yendo con usuarios, validando pantallas, cruzando con SQL y armando un tablero semáforo para planificación.',
+        bad: 'Te tomó más de 5 minutos y arrancaste hablando de Kissflow cuando la repregunta pedía primero cómo hiciste el process mining; tuviste que corregir el orden a mitad de respuesta (16:01).',
+        quote: '"No había diccionario de datos, se llamaban variable j3... contrasté pantallas de Oracle con usuarios, hice SQL y armé un sistema semáforo." (16:35–18:15)'
+      },
+      {
+        id: 4,
+        stage: 'Etapa 4 · Casos con IA',
+        time: '18:46 – 23:12 (4m 26s)',
+        question: 'Coméntame un caso de proceso automatizado con IA en tu experiencia (Laraigo).',
+        avg: 7.3,
+        scores: { lexico: 7.5, rapidez: 7.0, elocuencia: 7.0, criterio: 7.8, alineacion: 7.5, impacto: 7.0 },
+        good: 'Explicaste muy bien la arquitectura híbrida: IA para FAQs + flujo determinístico con APIs (DNI, OTP correo/teléfono) + marcha blanca + capacitación, ahorrando 3 a 4 horas diarias.',
+        bad: 'Elegiste el Colegio Reina del Mundo en lugar de tus casos de mayor calibre corporativo: ENEL (+100 ramas) o el Agente SEACE (100–300 TDRs/día al 95% de precisión), que se parecen mucho más a leer pólizas en Rímac.',
+        quote: '"Por ejemplo con el colegio Reina del Mundo... reduciendo esta tarea de 3 a 4 horas diarias de la analista de marketing." (19:08–21:05)'
+      },
+      {
+        id: 5,
+        stage: 'Etapa 5 · Caso Práctico Siniestros E2E',
+        time: '23:14 – 52:30 (29m 16s)',
+        question: 'Caso Rímac: Transformar Siniestros (Front pro-NPS vs. Back pro-Gasto/Riesgo). ¿Cómo organizas el proyecto, qué fases sigues y cuál es tu método objetivo para diseñar el TO-BE?',
+        avg: 6.6,
+        scores: { lexico: 7.2, rapidez: 4.5, elocuencia: 6.2, criterio: 8.5, alineacion: 5.0, impacto: 8.0 },
+        good: 'Hiciste preguntas previas, distinguiste barreras reales vs. ficticias, propusiste Sponsors + Champions, arquitectura IA + score + HITL + API determinística, y cuestionaste el KPI real (siniestros pagados / primas).',
+        bad: 'Fallo central: Antonio te preguntó 3 veces (42:18, 46:53, 48:35) cuál es tu método racional/objetivo para definir el TO-BE. En 48:35 diste un ejemplo de diagrama Entidad-Relación de Base de Datos y te corrigió en vivo. Recién en 49:33 mencionaste Design Thinking + prototipado, sin dar un framework duro de diseño de procesos (Segmentación Riesgo/Complejidad + Simulación de escenarios + Business Case).',
+        quote: '"Eso es un método para definir una base [de datos]... ¿cómo tú defines un proceso TO-BE?" — Antonio Torre (49:14–49:18)'
+      },
+      {
+        id: 6,
+        stage: 'Etapa 6 · Riesgo Cliente y Gobierno IA',
+        time: '52:39 – 57:53 (5m 14s)',
+        question: 'En agentes automatizados, ¿cómo manejas el riesgo hacia el cliente y el gobierno/actualización de la IA?',
+        avg: 7.0,
+        scores: { lexico: 7.2, rapidez: 6.8, elocuencia: 6.8, criterio: 7.5, alineacion: 7.2, impacto: 6.5 },
+        good: 'Mencionaste anonimización de datos sensibles, validación biométrica/OTP para evitar suplantación, derivación a humano o API determinística para cifras exactas, y control de acceso por roles (RBAC).',
+        bad: 'Faltó nombrar KPIs de monitoreo (Groundedness, Fallback/HITL rate, Concept Drift, P95) y normativa peruana (Ley 29733, SBS 5060-2018). Además, cerraste diciendo "mis implementaciones aún no han tenido ese nivel de restricción, pero me estoy formando" (57:38), lo que suena junior.',
+        quote: '"Mis implementaciones de IA aún no han tenido ese nivel de restricción, pero me estoy formando." (57:38–57:51)'
+      },
+      {
+        id: 7,
+        stage: 'Etapa 7 · Preguntas de Cierre',
+        time: '57:54 – 67:40 (9m 46s)',
+        question: '¿Tienes alguna consulta sobre el puesto o el proceso?',
+        avg: 8.9,
+        scores: { lexico: 8.5, rapidez: 8.0, elocuencia: 8.8, criterio: 9.5, alineacion: 9.5, impacto: 9.0 },
+        good: 'Bloque sobresaliente. Preguntaste por la fecha de ingreso (11 dic) para llegar "corriendo y no caminando", indagaste cómo capacitan/democratizan capacidades y cómo filtran los pedidos BAU. Lograste que Antonio dijera "quizás sí podríamos automatizarlo, no lo habíamos visto así" y te revelara el estándar ACORD.',
+        bad: 'Ningún punto negativo relevante; fue el momento en que mejor proyectaste nivel de Specialist/Lead.',
+        quote: '"Quizás sí podríamos automatizarlo, no lo habíamos visto así, pero tenemos un framework." — Antonio Torre (66:51–67:01)'
+      }
+    ];
+
+    const SKILLS_AUDIT = [
+      { skill: 'Levantamiento AS-IS / TO-BE y Flujos', status: 'ok', label: 'Bien comunicado', ev: 'Nettalco, Kissflow, preguntas de aclaración en Siniestros.', gap: 'Faltó método formal para justificar el TO-BE (Segmentación + Simulación).' },
+      { skill: 'Process Mining & Datos Sucios', status: 'mid', label: 'A medias', ev: 'Gran ejemplo de Oracle sin diccionario ("variable j3") + SQL + semáforo.', gap: 'Omitiste tu experiencia en Rappi con Snowflake (+2% revenue recuperado) y nomenclatura Case_ID/Activity/Timestamp.' },
+      { skill: 'Automatización Low-Code / RPA / APIs', status: 'ok', label: 'Bien comunicado', ev: 'Kissflow (1 mes → 2 sem) y Laraigo con APIs REST + OTP.', gap: 'Sin brecha crítica.' },
+      { skill: 'Agentes IA & Casos Enterprise', status: 'mid', label: 'A medias', ev: 'Explicaste Colegio Reina del Mundo (3–4 h/día).', gap: 'Omitiste tus 2 casos más fuertes: Agente SEACE (100–300 TDRs/día, 95%) y ENEL (+100 ramas).' },
+      { skill: 'Gobierno de IA, Riesgo & Monitoreo', status: 'mid', label: 'A medias', ev: 'Anonimización, RBAC, biometría/OTP, APIs determinísticas, HITL.', gap: 'Faltó citar Groundedness, Concept Drift, P95, Ley 29733 y SBS 5060-2018. Cierre algo inseguro (57:38).' },
+      { skill: 'Priorización de Portafolio / Backlog', status: 'miss', label: 'Sub-comunicado', ev: 'Mencionaste Matriz Esfuerzo-Impacto en 45:15.', gap: 'No mencionaste RICE, WSJF (clave por urgencia regulatoria SBS) ni MoSCoW.' },
+      { skill: 'Business Case & ROI Financiero', status: 'mid', label: 'A medias', ev: 'Mencionaste "Business Case" recién en 43:15 tras presión y USD 200K en Nettalco.', gap: 'Faltó desglosar estructura (Baseline + CAPEX/OPEX + Payback + Costo de Oportunidad).' },
+      { skill: 'Gestión del Cambio & Stakeholders', status: 'ok', label: 'Bien comunicado', ev: 'Sponsors, Champions internos, marcha blanca, capacitación y manuales.', gap: 'Sin brecha; fue de tus puntos más maduros.' },
+      { skill: 'Estándares de Seguros (ACORD / SBS)', status: 'miss', label: 'Omitido / Por estudiar', ev: 'Mencionaste regulación bancaria general (41:34); Antonio te presentó ACORD (61:47).', gap: 'Incorporar framework ACORD y normativa SBS específica de siniestros/pólizas.' }
+    ];
+
+    // Render KPI Cards
+    const kpiContainer = document.getElementById('global-kpi-cards');
+    VARIABLES.forEach(v => {
+      const color = v.score >= 7.5 ? 'text-emerald-400 border-emerald-500/30' : v.score >= 6.5 ? 'text-amber-400 border-amber-500/30' : 'text-rose-400 border-rose-500/30';
+      kpiContainer.innerHTML += `
+        <div class="glass rounded-xl p-3.5 border ${color.split(' ')[1]}">
+          <div class="text-[11px] font-semibold text-slate-400 uppercase">${v.label}</div>
+          <div class="text-2xl font-black ${color.split(' ')[0]} mt-1 score-pill">${v.score.toFixed(1)}<span class="text-xs text-slate-500 font-normal"> / 10</span></div>
+          <p class="text-[11px] text-slate-400 mt-1.5 leading-snug">${v.desc}</p>
+        </div>`;
+    });
+
+    // Render Time Bars
+    const timeData = [
+      { label: 'Caso Práctico Siniestros (E5)', min: 29.3, color: 'bg-rose-500' },
+      { label: 'Preguntas de Cierre (E7)', min: 9.8, color: 'bg-emerald-500' },
+      { label: 'Profundización Oracle/Kissflow (E3)', min: 5.5, color: 'bg-sky-500' },
+      { label: 'Riesgo y Gobierno IA (E6)', min: 5.2, color: 'bg-amber-500' },
+      { label: 'Presentación & Pitch (E1)', min: 4.9, color: 'bg-indigo-500' },
+      { label: 'Caso IA Laraigo (E4)', min: 4.4, color: 'bg-purple-500' },
+      { label: 'Exp. Procesos Nettalco (E2)', min: 3.8, color: 'bg-teal-500' }
+    ];
+    const timeContainer = document.getElementById('time-bars');
+    timeData.forEach(t => {
+      const pct = Math.round((t.min / 63.7) * 100);
+      timeContainer.innerHTML += `
+        <div>
+          <div class="flex justify-between text-slate-300 mb-1"><span>${t.label}</span><span class="font-bold">${t.min} min (${pct}%)</span></div>
+          <div class="w-full bg-slate-800 rounded-full h-2"><div class="${t.color} h-2 rounded-full" style="width:${pct}%"></div></div>
+        </div>`;
+    });
+
+    // Render Question Cards
+    function renderQuestions(filter = 'all') {
+      const container = document.getElementById('questions-container');
+      container.innerHTML = '';
+      QUESTIONS.filter(q => {
+        if (filter === 'high') return q.avg >= 7.5;
+        if (filter === 'low') return q.avg < 7.5;
+        return true;
+      }).forEach(q => {
+        const badgeColor = q.avg >= 7.5 ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/40' : q.avg >= 7.0 ? 'bg-amber-500/15 text-amber-400 border-amber-500/40' : 'bg-rose-500/15 text-rose-400 border-rose-500/40';
+        const bars = Object.entries(q.scores).map(([k, val]) => {
+          const lbl = VARIABLES.find(v => v.key === k).label;
+          const barCol = val >= 7.5 ? 'bg-emerald-500' : val >= 6.5 ? 'bg-amber-500' : 'bg-rose-500';
+          return `
+            <div class="bg-slate-900/80 rounded-lg p-2.5 border border-slate-800">
+              <div class="flex justify-between text-[11px] mb-1">
+                <span class="text-slate-400">${lbl}</span>
+                <span class="font-bold text-white">${val.toFixed(1)}</span>
+              </div>
+              <div class="w-full bg-slate-800 h-1.5 rounded-full"><div class="${barCol} h-1.5 rounded-full" style="width:${val*10}%"></div></div>
+            </div>`;
+        }).join('');
+
+        container.innerHTML += `
+          <div class="glass rounded-2xl p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2 text-xs text-slate-400 font-semibold">
+                  <span class="text-rose-400">${q.stage}</span>
+                  <span>•</span>
+                  <span>${q.time}</span>
+                </div>
+                <h3 class="text-base font-bold text-white mt-1">${q.question}</h3>
+              </div>
+              <div class="px-3 py-1.5 rounded-xl border ${badgeColor} text-sm font-black shrink-0 score-pill">
+                ${q.avg.toFixed(1)} / 10
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">${bars}</div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div class="p-3.5 rounded-xl bg-emerald-950/30 border border-emerald-500/25">
+                <div class="font-bold text-emerald-400 uppercase mb-1">Lo que hiciste bien</div>
+                <p class="text-slate-300 leading-relaxed">${q.good}</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-rose-950/30 border border-rose-500/25">
+                <div class="font-bold text-rose-400 uppercase mb-1">Brecha / Qué corregir</div>
+                <p class="text-slate-300 leading-relaxed">${q.bad}</p>
+              </div>
+            </div>
+
+            <div class="text-xs italic text-slate-400 bg-slate-900/70 px-3.5 py-2.5 rounded-lg border-l-2 border-slate-600">
+              <strong class="not-italic text-slate-300">Cita verificada:</strong> ${q.quote}
+            </div>
+          </div>`;
+      });
+    }
+    renderQuestions();
+
+    function filterQuestions(mode) { renderQuestions(mode); }
+
+    // Render Skills Table (Desktop) + Cards (Mobile)
+    const skillsBody = document.getElementById('skills-table-body');
+    const skillsMobile = document.getElementById('skills-mobile-cards');
+    SKILLS_AUDIT.forEach(s => {
+      const pill = s.status === 'ok' ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30' : s.status === 'mid' ? 'bg-amber-500/15 text-amber-400 border-amber-500/30' : 'bg-rose-500/15 text-rose-400 border-rose-500/30';
+      skillsBody.innerHTML += `
+        <tr>
+          <td class="py-3 pr-4 font-semibold text-white">${s.skill}</td>
+          <td class="py-3 pr-4"><span class="px-2 py-0.5 rounded border text-[11px] font-bold ${pill}">${s.label}</span></td>
+          <td class="py-3 pr-4 text-slate-300">${s.ev}</td>
+          <td class="py-3 text-slate-400">${s.gap}</td>
+        </tr>`;
+      skillsMobile.innerHTML += `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2 text-xs">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-bold text-white">${s.skill}</div>
+            <span class="px-2 py-0.5 rounded border text-[10px] font-bold shrink-0 ${pill}">${s.label}</span>
+          </div>
+          <div><span class="text-slate-400 font-semibold">Evidencia:</span> <span class="text-slate-300">${s.ev}</span></div>
+          <div><span class="text-rose-400 font-semibold">Brecha:</span> <span class="text-slate-400">${s.gap}</span></div>
+        </div>`;
+    });
+
+    // Charts
+    new Chart(document.getElementById('radarChart'), {
+      type: 'radar',
+      data: {
+        labels: VARIABLES.map(v => v.label),
+        datasets: [{
+          label: 'Carlos (Entrevista 3)',
+          data: VARIABLES.map(v => v.score),
+          backgroundColor: 'rgba(225, 29, 72, 0.22)',
+          borderColor: '#f43f5e',
+          pointBackgroundColor: '#fb7185',
+          borderWidth: 2
+        }]
+      },
+      options: {
+        scales: {
+          r: {
+            min: 0, max: 10,
+            ticks: { stepSize: 2, color: '#94a3b8', backdropColor: 'transparent' },
+            grid: { color: 'rgba(148, 163, 184, 0.15)' },
+            angleLines: { color: 'rgba(148, 163, 184, 0.15)' },
+            pointLabels: { color: '#e2e8f0', font: { size: 11, weight: '600' } }
+          }
+        },
+        plugins: { legend: { display: false } }
+      }
+    });
+
+    new Chart(document.getElementById('stageBarChart'), {
+      type: 'bar',
+      data: {
+        labels: QUESTIONS.map(q => `E${q.id}: ${q.stage.split('·')[1].trim().slice(0, 18)}`),
+        datasets: [{
+          label: 'Score promedio',
+          data: QUESTIONS.map(q => q.avg),
+          backgroundColor: QUESTIONS.map(q => q.avg >= 7.5 ? '#10b981' : q.avg >= 7.0 ? '#f59e0b' : '#f43f5e'),
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: { min: 0, max: 10, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148, 163, 184, 0.12)' } },
+          x: { ticks: { color: '#cbd5e1', font: { size: 10 } }, grid: { display: false } }
+        },
+        plugins: { legend: { display: false } }
+      }
+    });
+
+    function switchTab(name) {
+      ['global', 'preguntas', 'skills', 'plan'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
+        document.getElementById('btn-' + t).classList.toggle('active', t === name);
+      });
+    }
+  </script>
+</body>
+</html>
