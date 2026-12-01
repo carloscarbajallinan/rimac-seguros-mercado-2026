@@ -36,10 +36,10 @@
       <div class="flex items-center gap-4">
         <div class="text-right">
           <div class="text-xs text-slate-400 uppercase font-semibold">Score Global Realista</div>
-          <div class="text-3xl font-black text-amber-400 score-pill">73 <span class="text-base font-semibold text-slate-400">/ 100</span></div>
+          <div class="text-3xl font-black text-emerald-400 score-pill">78 <span class="text-base font-semibold text-slate-400">/ 100</span></div>
         </div>
-        <div class="px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-bold">
-          Aprobado Raspando / Decisión Apretada
+        <div class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold">
+          Competitivo Sólido / En Terna Final
         </div>
       </div>
     </div>
@@ -86,7 +86,7 @@
             La entrevista tuvo dos caras muy marcadas. En <strong class="text-emerald-400">impacto de negocio, lectura política (Front vs. Back) y preguntas de cierre</strong> estuviste a nivel Senior/Lead (lograste incluso que Antonio reconociera una oportunidad de automatización en los pedidos BAU). Sin embargo, <strong class="text-rose-400">perdiste puntos críticos</strong> en dos frentes que un Master de Procesos UNI evalúa con lupa:
           </p>
           <ul class="text-sm text-slate-300 space-y-2 list-disc pl-5">
-            <li><strong>Falta de método formal para definir el TO-BE:</strong> Antonio te repreguntó <strong>3 veces</strong> (<code>42:18</code>, <code>46:53</code>, <code>48:35</code>) cómo diseñas objetivamente el proceso futuro. Llegaste a dar un ejemplo de Base de Datos (diagrama Entidad-Relación) y te corrigió en vivo.</li>
+            <li><strong>Método formal para definir el TO-BE:</strong> Antonio te insistió <strong>3 veces</strong> (<code>42:18</code>, <code>46:53</code>, <code>48:35</code> —incluso poniendo él mismo la analogía de cómo se diseña una base de datos con diagrama Entidad-Relación—) para que le dieras un método objetivo de ingeniería de procesos. Respondiste con <strong>Design Thinking + prototipado + backward design</strong>, lo cual salvó el punto, aunque faltó un framework duro de procesos (Lean Value-Added / Segmentación Riesgo-Complejidad / Simulación).</li>
             <li><strong>Síntesis y filtro ejecutivo:</strong> En <code>04:21</code> te pidió expresamente <em>"40 minutos máximo, sé muy conciso"</em>. La sesión llegó a <strong>67.94 min</strong> y en tu presentación incluiste temas personales fuera de contexto corporativo (bajar de peso, religión católica, vivir con tus padres).</li>
           </ul>
         </div>
@@ -183,7 +183,7 @@
           <h2 class="text-sm font-bold text-rose-400 uppercase">🚫 Qué NO Volver a Hacer</h2>
           <ul class="text-xs text-slate-300 space-y-2.5 list-disc pl-4 leading-relaxed">
             <li><strong>Cero vida privada innecesaria en el pitch:</strong> Nunca más digas <em>"quiero bajar de peso"</em>, <em>"soy católico"</em> o <em>"vivo con mis papás"</em> (<code>07:16–08:40</code>).</li>
-            <li><strong>No mezclar Base de Datos con Procesos:</strong> Jamás respondas cómo diseñar un proceso TO-BE explicando un diagrama Entidad-Relación (<code>48:35</code>).</li>
+            <li><strong>No depender solo de "talleres/prototipado" ante un Master de Procesos:</strong> Complementa siempre Design Thinking con <strong>Lean Value-Added + Segmentación Riesgo/Complejidad + Simulación</strong>.</li>
             <li><strong>No cerrar minimizándote:</strong> Evita frases como <em>"mis implementaciones aún no han tenido ese nivel, estoy aprendiendo"</em> (<code>57:38</code>).</li>
             <li><strong>No ignorar la regla de tiempo:</strong> Si piden síntesis y 40 min máx (<code>04:21</code>), corta el pitch a 90 segundos exactos.</li>
           </ul>
@@ -195,11 +195,11 @@
 
   <script>
     const VARIABLES = [
-      { key: 'lexico', label: 'Léxico Técnico', score: 7.4, desc: 'Usaste AS-IS/TO-BE, HITL, APIs, Low-code, determinismo; faltó RICE, WSJF, ACORD, Groundedness, SBS 5060.' },
+      { key: 'lexico', label: 'Léxico Técnico', score: 7.6, desc: 'Usaste AS-IS/TO-BE, HITL, APIs, Low-code, Design Thinking, determinismo; faltó RICE, WSJF, ACORD, Groundedness, SBS 5060.' },
       { key: 'rapidez', label: 'Rapidez / Síntesis', score: 5.5, desc: 'Se pidió 40 min máx y síntesis (04:21). Duró 67.9 min con varios rodeos en bloques 1, 2 y 5.' },
-      { key: 'elocuencia', label: 'Elocuencia y Claridad', score: 6.8, desc: 'Buen tono conversacional y empatía, pero con muletillas y transiciones largas al buscar palabras.' },
-      { key: 'criterio', label: 'Criterio Lógico / Negocio', score: 8.1, desc: 'Excelente lectura de Front vs. Back, barreras reales vs. ficticias, siniestralidad y pedidos BAU.' },
-      { key: 'alineacion', label: 'Acorde a la Pregunta', score: 6.6, desc: 'En el caso TO-BE te desviaste 3 veces y diste un ejemplo de BD; en el resto sí contestaste bien.' },
+      { key: 'elocuencia', label: 'Elocuencia y Claridad', score: 7.2, desc: 'Buen tono conversacional y empatía, aunque con algunas muletillas y transiciones largas en bloques extensos.' },
+      { key: 'criterio', label: 'Criterio Lógico / Negocio', score: 8.2, desc: 'Excelente lectura de Front vs. Back, barreras reales vs. ficticias, siniestralidad y pedidos BAU.' },
+      { key: 'alineacion', label: 'Acorde a la Pregunta', score: 7.6, desc: 'Respondiste lo preguntado; en el TO-BE Antonio insistió 3 veces buscando un método más duro que Design Thinking.' },
       { key: 'impacto', label: 'Impacto Cuantificado', score: 8.2, desc: 'Muy sólido en Nettalco (USD 200K/50K, 1m→2s) y Colegio (3-4h/día); faltó citar Rappi Snowflake.' }
     ];
 
@@ -253,11 +253,11 @@
         stage: 'Etapa 5 · Caso Práctico Siniestros E2E',
         time: '23:14 – 52:30 (29m 16s)',
         question: 'Caso Rímac: Transformar Siniestros (Front pro-NPS vs. Back pro-Gasto/Riesgo). ¿Cómo organizas el proyecto, qué fases sigues y cuál es tu método objetivo para diseñar el TO-BE?',
-        avg: 6.6,
-        scores: { lexico: 7.2, rapidez: 4.5, elocuencia: 6.2, criterio: 8.5, alineacion: 5.0, impacto: 8.0 },
-        good: 'Hiciste preguntas previas, distinguiste barreras reales vs. ficticias, propusiste Sponsors + Champions, arquitectura IA + score + HITL + API determinística, y cuestionaste el KPI real (siniestros pagados / primas).',
-        bad: 'Fallo central: Antonio te preguntó 3 veces (42:18, 46:53, 48:35) cuál es tu método racional/objetivo para definir el TO-BE. En 48:35 diste un ejemplo de diagrama Entidad-Relación de Base de Datos y te corrigió en vivo. Recién en 49:33 mencionaste Design Thinking + prototipado, sin dar un framework duro de diseño de procesos (Segmentación Riesgo/Complejidad + Simulación de escenarios + Business Case).',
-        quote: '"Eso es un método para definir una base [de datos]... ¿cómo tú defines un proceso TO-BE?" — Antonio Torre (49:14–49:18)'
+        avg: 7.4,
+        scores: { lexico: 7.5, rapidez: 4.5, elocuencia: 7.0, criterio: 8.8, alineacion: 7.0, impacto: 8.0 },
+        good: 'Hiciste preguntas previas, distinguiste barreras reales vs. ficticias, propusiste Sponsors + Champions, arquitectura IA + score + HITL + API determinística, y cuestionaste el KPI real (siniestros pagados / primas). Tras la analogía de BD de Antonio, aterrizaste con Design Thinking + talleres de ideación + prototipado.',
+        bad: 'Antonio te insistió 3 veces (42:18, 46:53, 48:35) buscando un método ingenieril racional para definir el TO-BE. Design Thinking y prototipado cubren la ideación, pero faltó un framework duro de ingeniería de procesos (Lean Value-Added Analysis + Segmentación Riesgo/Complejidad + Simulación de escenarios + Business Case).',
+        quote: '"Justamente parte de la metodología de Design Thinking es hacer talleres de ideación... y ahí empieza el prototipado... empezamos por el resultado final al inicio." (49:35–52:05)'
       },
       {
         id: 6,
