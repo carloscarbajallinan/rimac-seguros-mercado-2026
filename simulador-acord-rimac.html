@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Command Center BPE | Entrevista Antonio Torre (Rímac Hoy 2 PM)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .tab-active { border-bottom: 3px solid #e4002b; color: #e4002b; font-weight: 700; }
+    .node-box { transition: transform 0.15s ease; }
+    .node-box:hover { transform: translateY(-2px); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 text-xs font-bold rounded bg-[#e4002b] text-white">RÍMAC · HOY 2:00 PM</span>
+          <span class="text-xs font-semibold text-slate-500">Antonio Torre Flores (Master Productos Personas · Ing. Sistemas UNI) + María José Mendoza</span>
+        </div>
+        <h1 class="text-lg font-bold text-slate-900 mt-0.5">Command Center Ejecutivo — BPE Specialist</h1>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="text-right">
+          <p class="text-[11px] font-semibold text-slate-400 uppercase">Simulador Dominado</p>
+          <p id="readinessText" class="text-base font-extrabold text-emerald-600">0% (0 / 12)</p>
+        </div>
+        <a href="https://teams.microsoft.com/meet/2327886996785664?p=yTsXeE2KwwXcf4ard9" target="_blank"
+          class="px-3 py-2 text-xs font-bold rounded-lg bg-slate-900 text-white hover:bg-slate-700">
+          🎥 Entrar Teams (13:50)
+        </a>
+      </div>
+    </div>
+
+    <!-- 7 Tabs -->
+    <nav class="max-w-7xl mx-auto px-4 flex gap-5 text-xs sm:text-sm overflow-x-auto border-t border-slate-100">
+      <button class="tab-btn py-2.5 tab-active whitespace-nowrap" data-tab="tab-ruta">1. Ruta & Salud (12:00–14:00)</button>
+      <button class="tab-btn py-2.5 text-slate-500 hover:text-slate-800 whitespace-nowrap" data-tab="tab-contexto">2. Rímac, Servicios & Leyes</button>
+      <button class="tab-btn py-2.5 text-slate-500 hover:text-slate-800 whitespace-nowrap" data-tab="tab-speech">3. Speech (90s) & Palabras Clave</button>
+      <button class="tab-btn py-2.5 text-slate-500 hover:text-slate-800 whitespace-nowrap" data-tab="tab-metodos">4. Metodologías, Agentes IA & Skills</button>
+      <button class="tab-btn py-2.5 text-slate-500 hover:text-slate-800 whitespace-nowrap" data-tab="tab-match">5. Resumen del Rol & Match</button>
+      <button class="tab-btn py-2.5 text-slate-500 hover:text-slate-800 whitespace-nowrap" data-tab="tab-salario">6. ¿Por qué Rímac? & Sueldo</button>
+      <button class="tab-btn py-2.5 text-slate-500 hover:text-slate-800 whitespace-nowrap" data-tab="tab-sim">7. Simulador (12 Preguntas)</button>
+      <button class="tab-btn py-2.5 text-rose-700 font-bold hover:text-rose-900 whitespace-nowrap" data-tab="tab-acord">8. Estándar ACORD (Seguros)</button>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6">
+
+    <!-- TAB 1: RUTA & SALUD (SIN ALMUERZO) -->
+    <section id="tab-ruta" class="tab-panel space-y-5">
+      <div class="p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs sm:text-sm">
+        <strong>Protocolo de Salud Inmediato (Sin Almuerzo):</strong> Prioriza <strong>hidratación constante (agua o suero oral en sorbos pequeños)</strong> y evita sólidos pesados hasta después de las 3:00 PM. Tu meta es llegar con la mente despejada y sin fatiga física.
+      </div>
+
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <h2 class="text-base font-bold text-slate-900 mb-3">Plan Reorganizado (12:00 PM – 2:00 PM)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+          <div class="node-box p-3.5 rounded-lg bg-cyan-50 border-2 border-cyan-400">
+            <span class="text-xs font-bold text-cyan-800">12:00 – 12:20 (20m)</span>
+            <h3 class="text-sm font-bold text-slate-900 mt-1">1. Hidratación + Reposo</h3>
+            <p class="text-xs text-slate-600 mt-1">Tomar suero/agua, recostarte 15–20 min para estabilizar el estómago.</p>
+          </div>
+          <div class="node-box p-3.5 rounded-lg bg-blue-50 border-2 border-blue-400">
+            <span class="text-xs font-bold text-blue-700">12:20 – 12:55 (35m)</span>
+            <h3 class="text-sm font-bold text-slate-900 mt-1">2. Negocio & Metodologías</h3>
+            <p class="text-xs text-slate-600 mt-1">Leer Pestañas 2 y 4 (Seguros, Leyes SBS, Scrum/PMI y Monitoreo de Agentes IA).</p>
+          </div>
+          <div class="node-box p-3.5 rounded-lg bg-amber-50 border-2 border-amber-400">
+            <span class="text-xs font-bold text-amber-800">12:55 – 13:20 (25m)</span>
+            <h3 class="text-sm font-bold text-slate-900 mt-1">3. Speech & Palabras Clave</h3>
+            <p class="text-xs text-slate-600 mt-1">Pestaña 3: Practicar Speech 90s y fijar palabras síntesis (Business Case, RICE, P95).</p>
+          </div>
+          <div class="node-box p-3.5 rounded-lg bg-emerald-50 border-2 border-emerald-500">
+            <span class="text-xs font-bold text-emerald-800">13:20 – 13:45 (25m)</span>
+            <h3 class="text-sm font-bold text-slate-900 mt-1">4. Simulador en Vivo</h3>
+            <p class="text-xs text-slate-600 mt-1">Pestaña 7: Responder las 12 preguntas con timer de 60s.</p>
+          </div>
+          <div class="node-box p-3.5 rounded-lg bg-slate-900 text-white border-2 border-slate-800">
+            <span class="text-xs font-bold text-red-400">13:45 – 14:00 (15m)</span>
+            <h3 class="text-sm font-bold mt-1">5. Pausa & Teams</h3>
+            <p class="text-xs text-slate-300 mt-1">Ir al baño, agua a la mano, probar cámara/audio y entrar 13:52 a Teams.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <h2 class="text-base font-bold text-slate-900 mb-2">Filtro Anti-Errores de tus Audios Anteriores</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <label class="flex items-start gap-2.5 p-3 rounded-lg bg-red-50/60 border border-red-200 cursor-pointer">
+            <input type="checkbox" class="mt-0.5 accent-[#e4002b]" />
+            <span><strong>Palabras síntesis primero:</strong> Decir <em>"Business Case"</em>, <em>"Matriz Impacto/Esfuerzo"</em>, <em>"RICE"</em>, <em>"Quick-Win"</em> (no 5 min de explicación).</span>
+          </label>
+          <label class="flex items-start gap-2.5 p-3 rounded-lg bg-red-50/60 border border-red-200 cursor-pointer">
+            <input type="checkbox" class="mt-0.5 accent-[#e4002b]" />
+            <span><strong>Siempre cerrar con la cifra:</strong> Nettalco (<strong>USD 200k</strong>), Rappi (<strong>+2% ingresos</strong>), Wong (<strong>-16% costos</strong>), SEACE (<strong>95% precisión</strong>).</span>
+          </label>
+          <label class="flex items-start gap-2.5 p-3 rounded-lg bg-red-50/60 border border-red-200 cursor-pointer">
+            <input type="checkbox" class="mt-0.5 accent-[#e4002b]" />
+            <span><strong>Event Log exacto:</strong> <code>Case_ID</code>, <code>Activity</code>, <code>Timestamp</code> (nunca decir <code>event code</code>).</span>
+          </label>
+          <label class="flex items-start gap-2.5 p-3 rounded-lg bg-red-50/60 border border-red-200 cursor-pointer">
+            <input type="checkbox" class="mt-0.5 accent-[#e4002b]" />
+            <span><strong>Solo casos B2B corporativos:</strong> Cero mención a colegio/nido y cero frases como <em>"malas prácticas"</em>.</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CONTEXTO RÍMAC -->
+    <section id="tab-contexto" class="tab-panel hidden space-y-5">
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <h2 class="text-base font-bold text-slate-900 mb-3">Organigrama Real Confirmado</h2>
+        <div class="space-y-2 text-center text-xs">
+          <div class="inline-block px-4 py-2 rounded-lg bg-slate-900 text-white font-bold">VP de Capacidades: Miguel Portugal</div>
+          <div class="text-slate-400 font-bold">↓</div>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-2 max-w-4xl mx-auto">
+            <div class="p-2 rounded bg-slate-100 border border-slate-300 font-semibold">Gobierno de Datos</div>
+            <div class="p-2 rounded bg-slate-100 border border-slate-300 font-semibold">Desarrollo IA (Miguel Leiva)</div>
+            <div class="p-2 rounded bg-slate-100 border border-slate-300 font-semibold">Gobierno de IA</div>
+            <div class="p-2 rounded bg-[#e4002b]/10 border-2 border-[#e4002b] font-bold text-[#e4002b]">Transformación Procesos (Karin Arénaza)</div>
+          </div>
+          <div class="text-slate-400 font-bold">↓</div>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-2 max-w-4xl mx-auto">
+            <div class="p-2.5 rounded-lg bg-amber-50 border-2 border-amber-500 font-bold text-amber-900">Master Productos Personas:<br/>Antonio Torre (HOY 2 PM)</div>
+            <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-400 font-semibold">Master Salud:<br/>Johao Rojas (Aprobado)</div>
+            <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-400 font-semibold">Expert Empresas:<br/>José Calixto (Aprobado)</div>
+            <div class="p-2.5 rounded-lg bg-slate-100 border border-slate-300 font-semibold">Expert Soporte:<br/>Michael</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2.5">
+          <h3 class="text-sm font-bold text-slate-900">Servicios Clave (Dominio Productos Personas)</h3>
+          <ul class="text-xs space-y-2 text-slate-700">
+            <li><strong>Vehicular:</strong> Plan Plata (Valor Comercial, $33/mes), Plan Oro (Valor Convenido, concesionarios, $45/mes), Seguro por Kilómetros (telemetría App, $26/mes), <strong>SOAT Digital</strong> (STP en 2 min conectado a MTC).</li>
+            <li><strong>Salud Personas:</strong> Red Preferente (&gt;300 clínicas), <strong>Clínica Digital</strong> (telemedicina S/ 0 deducible + <em>CuidaFarma</em>), Full Salud.</li>
+            <li><strong>Vida:</strong> Vida Ahorro Garantizado (devolución hasta 170%), Vida Renta Garantizada.</li>
+          </ul>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2.5">
+          <h3 class="text-sm font-bold text-slate-900">5 Conceptos Financieros del Seguro</h3>
+          <ul class="text-xs space-y-2 text-slate-700">
+            <li><strong>1. Prima Emitida vs. Devengada:</strong> Facturada al inicio vs. reconocida mes a mes.</li>
+            <li><strong>2. Siniestralidad (%):</strong> Siniestros / Primas Devengadas (~28%→31% por inflación médica).</li>
+            <li><strong>3. Gasto Técnico / Ratio Combinado:</strong> (Siniestros + Gastos) / Primas (&lt; 100% = rentable).</li>
+            <li><strong>4. Reaseguro:</strong> Transferencia de riesgo catastrófico/alto monto para proteger solvencia.</li>
+            <li><strong>5. Carta de Garantía:</strong> Autorización previa a clínica tras validar póliza, carencia y tarifario.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <h3 class="text-sm font-bold text-slate-900 mb-3">Restricciones Regulatorias (SBS / SUSALUD)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-red-50 border border-red-200"><p class="font-bold text-red-800">Ley N° 29946</p><p class="mt-1"><strong>30 días calendario</strong> plazo fatal en siniestros. Si vence = <strong>consentido por ley</strong>.</p></div>
+          <div class="p-3 rounded-lg bg-amber-50 border border-amber-200"><p class="font-bold text-amber-800">Circular SBS G-184</p><p class="mt-1"><strong>15 días hábiles</strong> máximo improrrogable para resolver reclamos.</p></div>
+          <div class="p-3 rounded-lg bg-blue-50 border border-blue-200"><p class="font-bold text-blue-800">SBS N° 5060-2018</p><p class="mt-1">Exige matriz <strong>RCSA</strong> y bitácora auditable para RPA y Agentes IA.</p></div>
+          <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200"><p class="font-bold text-emerald-800">Ley N° 29733 + SUSALUD</p><p class="mt-1">Anonimizar PII clínica antes de LLMs y cuidar TAT P95 en clínicas.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SPEECH + PALABRAS CLAVE -->
+    <section id="tab-speech" class="tab-panel hidden space-y-5">
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <h2 class="text-base font-bold text-slate-900">Speech Ejecutivo de Apertura (90 Segundos — Tono Formal)</h2>
+          <div class="flex items-center gap-2">
+            <span id="speechTimerDisplay" class="px-3 py-1 rounded bg-slate-900 text-white font-mono text-sm font-bold">01:30</span>
+            <button onclick="startTimer('speechTimerDisplay', 90)" class="px-3 py-1.5 text-xs font-bold rounded bg-[#e4002b] text-white">▶ Probar 90s</button>
+          </div>
+        </div>
+        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 text-sm leading-relaxed space-y-2.5 text-slate-700">
+          <p>"Buenas tardes Antonio y María José, gracias por el espacio. Soy <strong>Carlos Carbajal</strong>, Ingeniero Industrial por la Universidad de Lima, colegiado, y actualmente curso la <strong>Maestría en Ciencia de Datos</strong> en la misma universidad —cerrando el ciclo en dos semanas en horario nocturno."</p>
+          <p>"Mi perfil integra <strong>excelencia de procesos, analítica SQL/BigQuery y arquitectura con IA</strong>, con impacto medible en tres etapas:"</p>
+          <p>"Primero, en <strong>consultoría de procesos (4 años)</strong>, hice diagnósticos E2E en campo y sistemas Core Oracle (códigos J3) logrando <strong>USD 200,000 en ahorros en Nettalco</strong> y <strong>16% de reducción de costos en compras en Wong</strong>."</p>
+          <p>"Segundo, en <strong>Rappi LATAM (4 años hasta Squad Leader de Analítica)</strong>, lideré iniciativas regionales escribiendo <strong>SQL en Snowflake</strong> y aplicando A/B Testing y Quick-Wins de catálogo, logrando <strong>recuperar el 2% de ingresos del portafolio</strong> al reducir cancelaciones."</p>
+          <p>"Tercero, en <strong>Laraigo (1 año en Ingeniería de Soluciones)</strong>, diseñé flujos híbridos —reglas deterministas por API (DNI/RENIEC) + Agentes IA— logrando calificar <strong>100 a 300 requerimientos diarios del SEACE con 95% de precisión</strong>."</p>
+          <p>"Hoy busco sumarme a <strong>Rímac</strong> como BPE Specialist para aportar autonomía técnica en <strong>BigQuery, Process Analytics y GenAI</strong> dentro de los Squads, con foco estricto en el <strong>Business Case</strong> y cumplimiento <strong>SBS</strong>."</p>
+        </div>
+      </div>
+
+      <!-- Diccionario de Palabras Clave -->
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <h2 class="text-base font-bold text-slate-900 mb-3">Diccionario de Palabras Síntesis (Para Explicarte en Segundos)</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-blue-700">Business Case / ROI / TCO:</strong> Resume en 2 palabras el balance ingresos vs. costos antes de aprobar un proyecto.</div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-blue-700">RICE / WSJF / MoSCoW:</strong> Marcos formales para priorizar backlog cuando el capacity es limitado.</div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-blue-700">Quick-Win & MVP:</strong> Entregables de alto impacto y bajo esfuerzo en sprints de 2 semanas para validar valor rápido.</div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-blue-700">Event Log & Process Analytics:</strong> <code>Case_ID, Activity, Timestamp</code> + <code>LEAD()</code> en BigQuery para medir P50 vs. P95.</div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-blue-700">STP & Fast-Pass:</strong> Procesamiento directo sin intervención humana para casos simples de bajo riesgo.</div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-blue-700">Guardrails & HITL:</strong> Controles anti-alucinación, anonimización PII y escalamiento humano cuando Confidence &lt; 85%.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: METODOLOGÍAS, PRODUCTO, AGENTES IA & SKILLS -->
+    <section id="tab-metodos" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Procesos -->
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2.5">
+          <h3 class="text-sm font-bold text-slate-900">1. Metodologías de Procesos (Ya usadas en tu día a día)</h3>
+          <ul class="text-xs space-y-2 text-slate-700">
+            <li><strong>DMAIC (Lean Six Sigma):</strong> Definir → Medir (BigQuery) → Analizar (P95/Pareto) → Mejorar (TO-BE) → Controlar (Dashboard).</li>
+            <li><strong>SIPOC & BPMN 2.0:</strong> Alcance E2E de 1 página + modelamiento por roles (Lanes) y compuertas.</li>
+            <li><strong>Gemba Walk & VSM (Value Stream Mapping):</strong> Ir al piso operativo (Nettalco/Mibanco) y separar <em>Processing Time</em> de <em>Tiempo en Cola</em>.</li>
+            <li><strong>Análisis Causa Raíz:</strong> 5 Porqués, Ishikawa y Pareto 80/20 para atacar las Top 3 variantes.</li>
+          </ul>
+        </div>
+
+        <!-- Scrum / PMI / Producto -->
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2.5">
+          <h3 class="text-sm font-bold text-slate-900">2. Marcos de Producto, Scrum & PMI (Toma de Decisiones)</h3>
+          <ul class="text-xs space-y-2 text-slate-700">
+            <li><strong>Scrum (Rappi):</strong> Sprints de 2 semanas, <em>Backlog Refinement</em>, <em>MVP</em> y <em>Definition of Done</em>.</li>
+            <li><strong>Priorización Formal:</strong> <strong>RICE</strong> (<em>Reach × Impact × Confidence / Effort</em>), <strong>MoSCoW</strong> (<em>Must/Should/Could/Won't</em>) y <strong>Matriz Impacto vs. Esfuerzo</strong>.</li>
+            <li><strong>Experimentación de Producto:</strong> <strong>A/B Testing</strong> (como hiciste en Rappi para validar reglas de catálogo sin dañar conversión).</li>
+            <li><strong>PMI (Gestión Formal):</strong> <em>Project Charter</em> (alcance, KPIs, sponsor), <em>Matriz RACI</em> (responsables) y <em>Business Case</em> (ROI/payback).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Evaluación y Monitoreo de Agentes IA -->
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <h3 class="text-sm font-bold text-slate-900 mb-3">3. Evaluación de Agentes IA: Indicadores Críticos de Diseño y Monitoreo</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 rounded-lg bg-indigo-50 border border-indigo-200 space-y-1.5">
+            <p class="font-bold text-indigo-900">A. Calidad & Precisión (Diseño)</p>
+            <p>• <strong>Groundedness:</strong> Respuesta 100% anclada a BigQuery/tarifario (0 alucinaciones).</p>
+            <p>• <strong>Precision / Recall:</strong> % de casos clasificados bien (ej. 95% en tu agente SEACE).</p>
+            <p>• <strong>Adherencia JSON Schema:</strong> 0 fallos de formato en llamadas API.</p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-blue-50 border border-blue-200 space-y-1.5">
+            <p class="font-bold text-blue-900">B. Operación & FinOps (Producción)</p>
+            <p>• <strong>Latencia P95:</strong> Tiempo de respuesta en segundos bajo carga.</p>
+            <p>• <strong>Costo por Conversación / Token:</strong> Model Routing (Gemini Flash vs. Pro).</p>
+            <p>• <strong>Fallback / Escalation Rate:</strong> % derivado a humano por <code>Confidence &lt; 85%</code>.</p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-emerald-50 border border-emerald-200 space-y-1.5">
+            <p class="font-bold text-emerald-900">C. Control & Drift (SBS / Ley 29733)</p>
+            <p>• <strong>Override Rate (Concept Drift):</strong> % de veces que el auditor corrige al agente.</p>
+            <p>• <strong>PII Leakage = 0%:</strong> Enmascaramiento previo de DNI/historias clínicas.</p>
+            <p>• <strong>Audit Trail:</strong> Log inmutable de prompt, versión y score (SBS 5060-2018).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lista de Skills y Herramientas -->
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <h3 class="text-sm font-bold text-slate-900 mb-3">4. Desglose Completo de tu Stack de Herramientas y Skills</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <p class="font-bold text-slate-900 mb-1">Data & Cloud (GCP)</p>
+            <p>SQL Avanzado (Snowflake, BigQuery, SQL Server), Funciones Ventana (<code>LEAD/LAG</code>), Cloud Storage, Colab Enterprise, PySpark.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <p class="font-bold text-slate-900 mb-1">Procesos & Mining</p>
+            <p>BPMN 2.0, Bizagi, Lean Six Sigma (DMAIC/VSM/Gemba), Celonis / IBM PM / UiPath / ABBYY (conceptual) y <code>PM4Py</code> (práctico).</p>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <p class="font-bold text-slate-900 mb-1">IA Generativa & APIs</p>
+            <p>Vertex AI (Gemini), Agentes híbridos, APIs REST / JSON Schema, Cloud Workflows (YAML), Guardrails & HITL.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <p class="font-bold text-slate-900 mb-1">BI & Gestión</p>
+            <p>Looker Studio, Power BI, Python (Pandas/Matplotlib/Stats), Scrum, RICE, PMI Charter, Business Case / ROI.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: RESUMEN DEL ROL & NIVEL DE MATCH -->
+    <section id="tab-match" class="tab-panel hidden space-y-5">
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Resumen del Rol: BPE Specialist — Rímac Seguros</h2>
+            <p class="text-xs text-slate-500">Misión: Orquestar la transformación de procesos E2E en Squads uniendo Negocio + BigQuery + GenAI (Vertex AI).</p>
+          </div>
+          <div class="px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-300 text-center">
+            <p class="text-[11px] font-bold text-emerald-700 uppercase">Nivel de Match Global</p>
+            <p class="text-2xl font-extrabold text-emerald-700">88%</p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="bg-slate-900 text-white text-left">
+                <th class="p-2.5">Requisito del Rol (Vacante + Johao + José)</th>
+                <th class="p-2.5">Evidencia Real de Carlos</th>
+                <th class="p-2.5 text-center">Match</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr><td class="p-2.5 font-semibold">SQL Avanzado & BigQuery / GCP</td><td class="p-2.5">4 años SQL Snowflake (Rappi +2% ingresos) + BigQuery/PySpark en Maestría Ulima.</td><td class="p-2.5 text-center font-bold text-emerald-600">95%</td></tr>
+              <tr><td class="p-2.5 font-semibold">Levantamiento de Procesos & Gemba</td><td class="p-2.5">Ing. Industrial + 4 años consultoría (Nettalco USD 200k, Wong -16%, Mibanco).</td><td class="p-2.5 text-center font-bold text-emerald-600">95%</td></tr>
+              <tr><td class="p-2.5 font-semibold">Automatización & Agentes GenAI / APIs</td><td class="p-2.5">Agente SEACE (100–300 TDRs/día al 95%) + integraciones APIs (ENEL/DNI).</td><td class="p-2.5 text-center font-bold text-emerald-600">90%</td></tr>
+              <tr><td class="p-2.5 font-semibold">Process Mining (Event Logs & Analytics)</td><td class="p-2.5">Dominio conceptual Gartner + lab PM4Py/SQL (`Case_ID, Activity, Timestamp`).</td><td class="p-2.5 text-center font-bold text-amber-600">80%</td></tr>
+              <tr><td class="p-2.5 font-semibold">Conocimiento del Negocio Seguros / SBS</td><td class="p-2.5">Estudio dirigido + marco legal (29946, G-184, 5060-2018); sin experiencia laboral previa en aseguradora.</td><td class="p-2.5 text-center font-bold text-amber-600">75%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: POR QUÉ RÍMAC & ESTRATEGIA SALARIAL -->
+    <section id="tab-salario" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <h2 class="text-base font-bold text-slate-900">Por qué Rímac es Jugada Estratégica para tus Objetivos</h2>
+          <ul class="text-xs space-y-2.5 text-slate-700">
+            <li><strong>1. Sinergia directa con tu Maestría (Ulima):</strong> Trabajarás en producción real con <strong>Google Cloud (BigQuery + Vertex AI)</strong> en una empresa caso de éxito oficial de Google Cloud LATAM.</li>
+            <li><strong>2. Visibilidad ejecutiva real:</strong> Reportas dentro de la VP de Capacidades (Miguel Portugal) bajo <strong>Karin Arénaza</strong>, colaborando con las gerencias de Data y GenAI.</li>
+            <li><strong>3. Solidez corporativa (Grupo BRECA):</strong> Estabilidad financiera, escala (+S/ 7,100M en primas) y acceso a proyectos estratégicos anuales con presupuesto asignado.</li>
+            <li><strong>4. Cierre de brecha hacia Arquitectura/Lead:</strong> Es el puente natural para escalar en 18–24 meses a <em>Expert</em> o <em>Master</em> liderando transformación con IA.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <h2 class="text-base font-bold text-slate-900">Cuánto Cobrar Según Jerarquía y Mercado Lima</h2>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs space-y-1">
+            <p class="font-bold text-slate-800">Escalera Jerárquica Confirmada por Johao:</p>
+            <p><code>Profesional (Analista/Sr)</code> → <strong class="text-[#e4002b]">Specialist (TU PUESTO)</strong> → <code>Expert (Jefe)</code> → <code>Master (Antonio/Johao = Subgerente)</code> → <code>Gerente (Karin)</code> → <code>VP (Miguel Portugal)</code></p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-emerald-50 border border-emerald-300 text-xs space-y-1.5">
+            <p class="font-bold text-emerald-900 text-sm">Banda Recomendada: S/ 7,500 – S/ 9,000 bruto mensual</p>
+            <p>• <strong>Punto objetivo ideal:</strong> <strong>S/ 8,000 – S/ 8,500</strong> (14 sueldos + bono anual + EPS + utilidades BRECA).</p>
+            <p>• <strong>Por qué se sustenta:</strong> Estás por encima de un <em>Profesional</em> (S/ 4.5k–6.5k) por tus 9 años de experiencia, ex Squad Leader en Rappi, SQL + Agentes IA y Maestría en Data Science, pero respetas el techo bajo un <em>Expert/Master</em>.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-blue-50 border border-blue-200 text-xs">
+            <strong>Cómo responder si preguntan pretensión:</strong> <em>"Considerando el alcance del rol BPE Specialist en Data e IA y mi experiencia previa liderando iniciativas regionales, mi expectativa se ubica entre <strong>S/ 8,000 y S/ 8,500</strong>, abierto a conversar según el paquete integral y beneficios de Rímac."</em>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: SIMULADOR 12 PREGUNTAS -->
+    <section id="tab-sim" class="tab-panel hidden space-y-4">
+      <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm font-bold text-blue-900">Simulacro Cronometrado (60 segundos por pregunta)</h2>
+          <p class="text-xs text-blue-700">Incluye las palabras clave exactas que Antonio Torre espera escuchar en cada respuesta.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="simTimerDisplay" class="px-3 py-1.5 rounded bg-slate-900 text-white font-mono text-sm font-bold">01:00</span>
+          <button onclick="startTimer('simTimerDisplay', 60)" class="px-3 py-1.5 text-xs font-bold rounded bg-blue-700 text-white hover:bg-blue-800">▶ Timer 60s</button>
+        </div>
+      </div>
+      <div id="simContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- TAB 8: ESTÁNDAR ACORD -->
+    <section id="tab-acord" class="tab-panel hidden space-y-6">
+      <div class="bg-gradient-to-r from-rose-900 to-slate-900 text-white p-5 rounded-xl shadow">
+        <div class="text-xs uppercase font-bold text-rose-300">Framework Global de Seguros · Mencionado por Antonio Torre</div>
+        <h2 class="text-lg font-extrabold mt-1">¿Qué es ACORD y por qué Rímac lo usa?</h2>
+        <p class="text-xs sm:text-sm text-slate-200 mt-1.5 leading-relaxed">
+          <strong>ACORD</strong> (<em>Association for Cooperative Operations Research and Development</em>) es el estándar internacional de arquitectura empresarial para aseguradoras. Como Rímac creció adquiriendo otras compañías y heredó múltiples sistemas fragmentados, usa <strong>ACORD Reference Architecture</strong> como plano maestro para <strong>estandarizar capacidades, procesos y datos</strong> antes de automatizar o retirar sistemas antiguos.
+        </p>
+      </div>
+
+      <!-- 4 Pilares ACORD -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <div class="text-xs font-bold text-rose-700 uppercase">1. ACORD Capability Model (¿QUÉ hace la aseguradora?)</div>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+            Mapa jerárquico de capacidades de negocio independiente de la tecnología (ej. <em>Underwriting</em>, <em>Policy Administration</em>, <em>Claims Management</em>, <em>Billing</em>).
+          </p>
+          <div class="mt-2 p-2.5 bg-rose-50 rounded-lg text-xs text-rose-900">
+            <strong>Uso en Rímac:</strong> Detectar capacidades duplicadas entre sistemas heredados para consolidar plataformas y definir dónde invertir.
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <div class="text-xs font-bold text-blue-700 uppercase">2. ACORD Business Process Model (¿CÓMO fluye?)</div>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+            Flujos estándar End-to-End de seguros: <em>Quote-to-Bind</em>, <em>Policy Issuance</em>, <strong>FNOL (First Notice of Loss / Aviso de Siniestro)</strong>, <em>Claims Adjudication</em>, <em>Settlement</em> y <em>Billing</em>.
+          </p>
+          <div class="mt-2 p-2.5 bg-blue-50 rounded-lg text-xs text-blue-900">
+            <strong>Uso en Rímac:</strong> Línea base para <strong>BPR</strong> (reingeniería) y lograr <strong>STP (Straight-Through Processing)</strong> sin intervención manual.
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <div class="text-xs font-bold text-emerald-700 uppercase">3. ACORD Information &amp; Data Model (¿QUÉ datos usa?)</div>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+            Modelo canónico con entidades estándar globales: <code>Party</code> (cliente/asegurado), <code>Policy</code> (póliza), <code>Product</code>, <code>Claim</code> (siniestro) y <code>Financial Transaction</code>.
+          </p>
+          <div class="mt-2 p-2.5 bg-emerald-50 rounded-lg text-xs text-emerald-900">
+            <strong>Uso en Rímac:</strong> Puente semántico para integrar APIs, BigQuery/Snowflake y agentes IA sin que cada sistema llame distinto al mismo dato.
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <div class="text-xs font-bold text-amber-700 uppercase">4. ACORD Business Glossary (Idioma común)</div>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+            Diccionario único de definiciones de negocio (prima devengada, deducible, copago, carencia, reserva técnica, subrogación).
+          </p>
+          <div class="mt-2 p-2.5 bg-amber-50 rounded-lg text-xs text-amber-900">
+            <strong>Uso en Rímac:</strong> Evita que Salud, Vida, Vehicular y Tecnología diseñen reglas distintas para el mismo concepto.
+          </div>
+        </div>
+      </div>
+
+      <!-- Ciclo E2E ACORD -->
+      <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-3">
+        <h3 class="text-sm font-bold text-slate-900 uppercase">Cadena de Valor Estándar ACORD (Vocabulario Clave para Mañana)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="font-bold text-slate-900">1. Quote-to-Bind &amp; Underwriting</div>
+            <p class="text-slate-600 mt-1">Cotización, evaluación de riesgo/suscripción, reglas de elegibilidad y emisión (<em>Policy Issuance</em>).</p>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="font-bold text-slate-900">2. Policy Admin &amp; Billing</div>
+            <p class="text-slate-600 mt-1">Endosos, renovaciones, facturación y cobranza (control de morosidad para no perder cobertura).</p>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="font-bold text-slate-900">3. FNOL &amp; Triage</div>
+            <p class="text-slate-600 mt-1"><em>First Notice of Loss</em>: recepción omnicanal, validación de vigencia/cobertura y enrutamiento por riesgo.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="font-bold text-slate-900">4. Adjudication &amp; Settlement</div>
+            <p class="text-slate-600 mt-1">Evaluación técnica/médica, reserva, liquidación/indemnización y recobro (<em>Subrogation</em>).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cómo usarlo con Karin Arenaza -->
+      <div class="bg-slate-900 text-white rounded-xl p-5 space-y-3">
+        <h3 class="text-sm font-bold text-rose-400 uppercase">3 Frases Listas con Buenas Prácticas ACORD (Para Karin Arenaza)</h3>
+        <div class="space-y-2.5 text-xs text-slate-200 leading-relaxed">
+          <div class="p-3 rounded-lg bg-slate-800 border-l-4 border-rose-500">
+            <strong>1. Sobre estandarizar sistemas heredados:</strong> <em>"Antes de automatizar sobre sistemas fragmentados, conviene mapear el Capability Model bajo ACORD para identificar capacidades duplicadas, definir un flujo TO-BE estándar y evitar automatizar silos."</em>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-800 border-l-4 border-blue-500">
+            <strong>2. Sobre Siniestros (FNOL → Settlement):</strong> <em>"Separar el FNOL (captura y validación temprana de póliza/cobertura) de la adjudicación permite aplicar STP en casos simples, IA con HITL en casos medios y derivar fraude/complejidad al Back."</em>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-800 border-l-4 border-emerald-500">
+            <strong>3. Sobre Datos e IA:</strong> <em>"Alinear los event logs (<code>Case_ID</code>, <code>Activity</code>, <code>Timestamp</code>) con entidades canónicas tipo ACORD (<code>Party</code>, <code>Policy</code>, <code>Claim</code>) acelera el Process Mining entre dominios como Salud y Vehicular."</em>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('tab-active'); b.classList.add('text-slate-500'); });
+        btn.classList.add('tab-active'); btn.classList.remove('text-slate-500');
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    let activeIntervals = {};
+    function startTimer(displayId, seconds) {
+      if (activeIntervals[displayId]) clearInterval(activeIntervals[displayId]);
+      let rem = seconds;
+      const el = document.getElementById(displayId);
+      const draw = () => {
+        const m = String(Math.floor(rem / 60)).padStart(2, '0');
+        const s = String(rem % 60).padStart(2, '0');
+        el.textContent = `${m}:${s}`;
+        el.className = `px-3 py-1.5 rounded font-mono text-sm font-bold text-white ${rem <= 10 ? 'bg-red-600' : 'bg-slate-900'}`;
+      };
+      draw();
+      activeIntervals[displayId] = setInterval(() => {
+        rem--;
+        if (rem < 0) { clearInterval(activeIntervals[displayId]); return; }
+        draw();
+      }, 1000);
+    }
+
+    const SIM_QUESTIONS = [
+      { id: 1, tag: "Apertura · Antonio + Majo", kw: ["Ing. Industrial + Data Science", "USD 200k Nettalco", "+2% Rappi", "95% SEACE"], q: "Carlos, cuéntame de forma ejecutiva quién eres y cuál ha sido tu mayor logro cuantificable.", model: "Usa tu Speech de 90s (Pestaña 3) cerrando con tus 4 métricas exactas: Nettalco USD 200k, Wong -16% costos, Rappi +2% ingresos y SEACE 95% precisión." },
+      { id: 2, tag: "Corrección Ronda 2 · Antonio", kw: ["Diagnóstico E2E", "Cuello de botella", "Fases rápidas / MVP", "ROI"], q: "¿Has liderado una transformación End-to-End de punta a punta, o solo mejoras aisladas?", model: "He diagnosticado flujos E2E completos (de entrada a cierre) para aislar el cuello de botella de mayor ROI y ejecutar mejoras por MVPs rápidos. En Nettalco mapeamos todo el flujo hasta Core Oracle (códigos J3) ahorrando USD 200,000." },
+      { id: 3, tag: "Síntesis & Scrum/PMI · Antonio", kw: ["Business Case", "RICE / MoSCoW", "Quick-Wins", "BAU vs Estratégico"], q: "Si tienes 8 iniciativas BAU urgentes y capacity para 2, ¿cómo decides qué entra al sprint?", model: "Aplico un Business Case rápido evaluado con matriz Impacto/Esfuerzo (o RICE): priorizo los Quick-Wins de mayor ROI o riesgo SBS, documento alcance/RACI en un Charter ligero y comunico el backlog con transparencia a stakeholders." },
+      { id: 4, tag: "Técnico BigQuery · Antonio", kw: ["Case_ID, Activity, Timestamp", "LEAD()", "Particionado", "P50 vs P95"], q: "Sin pagar S/ 3 millones en licencias de Process Mining, ¿cómo armas el análisis en BigQuery?", model: "Construyo el Event Log particionado por fecha y clusterizado por Case_ID y Activity (con Case_ID, Activity, Timestamp). Aplico funciones ventana LEAD() y TIMESTAMP_DIFF() para medir tiempos entre estados, rework y TAT P50 vs. P95." },
+      { id: 5, tag: "Dominio Personas · Antonio", kw: ["STP < 2 horas", "Vertex AI Visión", "Banda +15%", "Antifraude BigQuery"], q: "En Vehicular, los siniestros leves tardan días por peritaje y ampliaciones. ¿Cómo lo rediseñas?", model: "Carril STP (< S/ 3,500): fotos en App -> Visión IA en Vertex AI + reglas antifraude en BigQuery para liquidar en < 2 horas. Para talleres, banda paramétrica (+15%) que elimina rebotes de ampliación." },
+      { id: 6, tag: "Dominio Personas · Antonio", kw: ["Embudo conversión", "DPS 38 preguntas", "A/B Testing", "APIs RENIEC"], q: "Nuestra Declaración Personal de Salud (38 preguntas) tiene alto abandono digital. ¿Cómo la optimizas?", model: "Mido el embudo en BigQuery para ubicar dónde cae el usuario y paso a flujo dinámico conversacional + APIs (RENIEC/histórico) con solo 5–7 preguntas relevantes, validando el uplift (4.2% -> ~11%) mediante A/B Testing." },
+      { id: 7, tag: "Sistemas (UNI) · Antonio", kw: ["Desacoplar AS/400", "CDC / Réplica", "Circuit Breaker", "Dead Letter Queue"], q: "¿Cómo integras datos de un Core legado AS/400 con BigQuery y bots sin frenar la operación?", model: "Desacoplo el core: extraigo vía CDC o réplica nocturna hacia Cloud Storage y BigQuery para analítica. Para ejecución: APIs REST con Circuit Breaker y Dead Letter Queue; y RPA gobernado solo donde no exista API." },
+      { id: 8, tag: "Evaluación Agentes IA · Antonio", kw: ["Groundedness", "JSON Schema", "Confidence < 85% HITL", "Override Rate / FinOps"], q: "¿Cómo evalúas y monitoreas un Agente en Vertex AI para que no alucine ni dispare costos?", model: "Reglas SQL para validaciones exactas; GenAI solo para texto/PDF con Grounding en BigQuery, JSON Schema y temperature=0. Monitoreo Groundedness, Latencia P95, Costo/token (Model Routing Flash vs. Pro) y Override Rate humano (HITL si Confidence < 85%)." },
+      { id: 9, tag: "Regulación SBS · Antonio", kw: ["Ley 29946 (30d)", "Circular G-184 (15d)", "SBS 5060-2018 RCSA", "Ley 29733 PII"], q: "¿Qué restricciones legales peruanas debes garantizar al automatizar en seguros?", model: "Ley N° 29946 (30 días calendario en siniestros; si vence = consentido por ley), Circular SBS G-184 (15 días hábiles reclamos), SBS N° 5060-2018 (RCSA y audit trail inmutable) y Ley N° 29733 (anonimización PII clínica)." },
+      { id: 10, tag: "Change Management · Antonio + Majo", kw: ["Gemba", "Shadow IT", "Adopción real", "Capacitación"], q: "Si operaciones sigue usando Excels paralelos (Shadow IT) pese al nuevo portal, ¿qué haces?", model: "Voy al Gemba con el usuario para hallar el vacío funcional o de usabilidad que origina el Excel, lo resuelvo en el siguiente sprint, capacito al equipo para quitarle digitación mecánica y mido tasa de adopción hasta apagar el Excel." },
+      { id: 11, tag: "Propósito · Antonio + Majo", kw: ["Impacto asegurado", "GCP / Vertex AI", "Grupo BRECA", "Puente Data+Procesos"], q: "¿Por qué Seguros y por qué Rímac Seguros?", model: "Por impacto humano real (aliviar incertidumbre de familias en salud/siniestros), porque Rímac lidera el mercado (+S/ 7,100M) con IA real en producción sobre Google Cloud (+100 agentes), y porque une al 100% procesos, BigQuery e IA." },
+      { id: 12, tag: "Cierre · Pregunta a Antonio", kw: ["Productos Personas", "Integración Core-BigQuery", "Trazabilidad E2E"], q: "Al final dirán: '¿Tienes alguna pregunta?' ¿Qué le preguntas a Antonio Torre?", model: "Antonio, en el dominio de Productos Personas, ¿cuál es el principal reto técnico que encuentran hoy al integrar los flujos digitales (emisión o siniestros) con el core y BigQuery para tener trazabilidad completa E2E?" }
+    ];
+
+    const STORE_KEY = 'rimac_antonio_sim_v2';
+    let doneSet = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || '[]'));
+
+    function updateReadiness() {
+      const pct = Math.round((doneSet.size / SIM_QUESTIONS.length) * 100);
+      document.getElementById('readinessText').textContent = `${pct}% (${doneSet.size} / 12)`;
+    }
+    updateReadiness();
+
+    const simContainer = document.getElementById('simContainer');
+    SIM_QUESTIONS.forEach(item => {
+      const isDone = doneSet.has(item.id);
+      const kws = item.kw.map(k => `<span class="px-2 py-0.5 rounded bg-blue-50 border border-blue-200 text-blue-800 font-semibold">${k}</span>`).join('');
+      const card = document.createElement('div');
+      card.className = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3';
+      card.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-slate-100 text-slate-700">#${item.id} · ${item.tag}</span>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">${item.q}</h3>
+          </div>
+          <label class="flex items-center gap-1.5 text-xs font-bold cursor-pointer px-3 py-1.5 rounded-lg border ${isDone ? 'bg-emerald-50 border-emerald-400 text-emerald-700' : 'border-slate-200 text-slate-500'}">
+            <input type="checkbox" class="sim-chk accent-emerald-600" data-id="${item.id}" ${isDone ? 'checked' : ''} />
+            ${isDone ? 'Dominada' : 'Marcar'}
+          </label>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-[11px]">
+          <span class="text-slate-400 font-bold self-center mr-1">Keywords clave:</span>${kws}
+        </div>
+        <div>
+          <button class="toggle-model px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-900 text-white hover:bg-slate-700">👁️ Ver Respuesta Modelo Ejecutiva</button>
+          <div class="model-box hidden mt-2.5 p-3.5 rounded-lg bg-emerald-50 border border-emerald-300 text-xs sm:text-sm text-emerald-950 leading-relaxed">
+            <strong>Respuesta Modelo:</strong> ${item.model}
+          </div>
+        </div>
+      `;
+      simContainer.appendChild(card);
+    });
+
+    document.querySelectorAll('.toggle-model').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const box = btn.nextElementSibling;
+        box.classList.toggle('hidden');
+        btn.textContent = box.classList.contains('hidden') ? '👁️ Ver Respuesta Modelo Ejecutiva' : '🙈 Ocultar Respuesta';
+      });
+    });
+
+    document.querySelectorAll('.sim-chk').forEach(chk => {
+      chk.addEventListener('change', e => {
+        const id = parseInt(e.target.dataset.id, 10);
+        if (e.target.checked) doneSet.add(id); else doneSet.delete(id);
+        localStorage.setItem(STORE_KEY, JSON.stringify([...doneSet]));
+        updateReadiness();
+        e.target.parentElement.className = `flex items-center gap-1.5 text-xs font-bold cursor-pointer px-3 py-1.5 rounded-lg border ${e.target.checked ? 'bg-emerald-50 border-emerald-400 text-emerald-700' : 'border-slate-200 text-slate-500'}`;
+        e.target.nextSibling.textContent = e.target.checked ? ' Dominada' : ' Marcar';
+      });
+    });
+  </script>
+</body>
+</html>
