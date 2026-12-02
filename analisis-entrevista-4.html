@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Análisis Forense Entrevista 4 (FINAL) — Rímac Seguros (Karin Arenaza)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', sans-serif; background-color: #0b1120; color: #e2e8f0; }
+    .glass { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(51, 65, 85, 0.8); backdrop-filter: blur(10px); }
+    .tab-btn.active { background: #e11d48; color: #fff; border-color: #e11d48; }
+    .score-pill { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- Header -->
+  <header class="border-b border-slate-800 bg-slate-950/90 sticky top-0 z-30 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-rose-400">
+          <span>Rímac Seguros · Business Process Specialist</span>
+          <span>•</span>
+          <span>Entrevista 4 FINAL (02 Dic 2026 · 56.90 min)</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold text-white mt-1">
+          Auditoría Forense — Entrevista Final con Karin Arenaza (COE Lead)
+        </h1>
+        <p class="text-xs text-slate-400 mt-0.5">
+          Entrevistadora: <strong class="text-slate-200">Karin Arenaza</strong> (COE Lead · División Transformación) · Audio: <code>rimac_4_jefa.m4a</code>
+        </p>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="text-right">
+          <div class="text-xs text-slate-400 uppercase font-semibold">Score Global Realista</div>
+          <div class="text-3xl font-black text-emerald-400 score-pill">82 <span class="text-base font-semibold text-slate-400">/ 100</span></div>
+        </div>
+        <div class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold">
+          Fuerte · En Carrera Clara por Oferta
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-3 flex overflow-x-auto gap-2">
+      <button onclick="switchTab('global')" id="btn-global" class="tab-btn active shrink-0 px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-700 text-slate-300 hover:bg-slate-800 transition">1. Global &amp; 6 Variables</button>
+      <button onclick="switchTab('preguntas')" id="btn-preguntas" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-700 text-slate-300 hover:bg-slate-800 transition">2. Etapas &amp; Preguntas (8)</button>
+      <button onclick="switchTab('skills')" id="btn-skills" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-700 text-slate-300 hover:bg-slate-800 transition">3. Skills &amp; Brechas</button>
+      <button onclick="switchTab('plan')" id="btn-plan" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-700 text-slate-300 hover:bg-slate-800 transition">4. Qué Seguir / Corregir</button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 mt-6 space-y-6">
+
+    <!-- TAB 1: GLOBAL -->
+    <section id="tab-global" class="space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3" id="global-kpi-cards"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="glass rounded-2xl p-5">
+          <h2 class="text-sm font-bold text-white uppercase tracking-wider mb-1">Radar de 6 Dimensiones Evaluadas</h2>
+          <p class="text-xs text-slate-400 mb-4">Evolución frente a Entrevista 3 (78 → 82 / 100).</p>
+          <div class="h-72 flex items-center justify-center">
+            <canvas id="radarChart"></canvas>
+          </div>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <h2 class="text-sm font-bold text-white uppercase tracking-wider mb-1">Desempeño por Etapa / Pregunta</h2>
+          <p class="text-xs text-slate-400 mb-4">Comparativa de score promedio en los 8 bloques de la sesión.</p>
+          <div class="h-72">
+            <canvas id="stageBarChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 glass rounded-2xl p-5 space-y-3">
+          <h2 class="text-sm font-bold text-white uppercase tracking-wider">Lectura Ejecutiva Realista</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Fue <strong class="text-emerald-400">tu mejor entrevista del proceso</strong>. Corregiste el ruido personal de la sesión con Antonio, conectaste genuinamente con el propósito de Rímac contando tu cirugía de 8 meses, resolviste con orden el <em>guesstimate</em> de los autos rojos y cerraste hablando de tú a tú con Karin sobre <strong>Process Mining en GCP</strong> (donde ella misma dijo: <em>"como que podemos meter más empuje"</em>).
+          </p>
+          <ul class="text-sm text-slate-300 space-y-2 list-disc pl-5">
+            <li><strong>Señales muy positivas de Karin:</strong> Te presentó la estructura completa (4 Chapter Leads: Toño, Johao, José y Michael), te mostró cómo automatizan entrevistas con IA y compartió que evalúan GCP frente a lo caro de Celonis.</li>
+            <li><strong>Únicos puntos mejorables:</strong> Te alargaste en el <em>icebreaker</em> inicial (<code>03:53–05:37</code>), omitiste tus cifras estrella en el pitch de apertura y en <code>34:05</code> Karin tuvo que redirigirte de lo personal/afectivo hacia la gestión del reto en Rappi.</li>
+          </ul>
+        </div>
+        <div class="glass rounded-2xl p-5 space-y-3">
+          <h2 class="text-sm font-bold text-white uppercase tracking-wider">Distribución del Tiempo (56.9 min)</h2>
+          <div id="time-bars" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: POR PREGUNTA / ETAPA -->
+    <section id="tab-preguntas" class="hidden space-y-4">
+      <div class="glass rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm font-bold text-white">Evaluación Detallada por Etapa y Pregunta (8 Bloques)</h2>
+          <p class="text-xs text-slate-400">Medición de las 6 variables con citas verificadas de <code>transcripcion_completa_rimac_4.txt</code>.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterQuestions('all')" class="px-3 py-1 rounded text-xs font-semibold bg-slate-800 text-white border border-slate-600">Todas (8)</button>
+          <button onclick="filterQuestions('high')" class="px-3 py-1 rounded text-xs font-semibold bg-slate-900 text-emerald-400 border border-slate-700">Fuertes (≥ 8.0)</button>
+          <button onclick="filterQuestions('low')" class="px-3 py-1 rounded text-xs font-semibold bg-slate-900 text-amber-400 border border-slate-700">Mejorable (&lt; 8.0)</button>
+        </div>
+      </div>
+      <div id="questions-container" class="space-y-4"></div>
+    </section>
+
+    <!-- TAB 3: SKILLS AUDIT -->
+    <section id="tab-skills" class="hidden space-y-6">
+      <div class="glass rounded-2xl p-5">
+        <h2 class="text-sm font-bold text-white uppercase tracking-wider mb-1">¿Comunicaste tus Skills Necesarios según la Pauta de Karin?</h2>
+        <p class="text-xs text-slate-400 mb-4">Cruce entre el perfil híbrido que Karin describió (<code>49:58–50:25</code>: Procesos + Data con números + IA agéntica) y lo que comunicaste.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+            <div class="text-xs font-bold text-emerald-400 uppercase">Comunicados con Éxito</div>
+            <div class="text-2xl font-black text-white mt-1">6 / 9</div>
+            <p class="text-xs text-slate-300 mt-1">Procesos E2E, SQL/Oracle, GCP Process Mining, Gestión del Cambio, One-Pagers, Pensamiento Lógico.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30">
+            <div class="text-xs font-bold text-amber-400 uppercase">Comunicados Parcialmente</div>
+            <div class="text-2xl font-black text-white mt-1">2 / 9</div>
+            <p class="text-xs text-slate-300 mt-1">IA Agéntica (faltó citar SEACE 95% / ENEL), Priorización bajo escasez (solo al final).</p>
+          </div>
+          <div class="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30">
+            <div class="text-xs font-bold text-rose-400 uppercase">No Mencionados</div>
+            <div class="text-2xl font-black text-white mt-1">1 / 9</div>
+            <p class="text-xs text-slate-300 mt-1">Estándar ACORD (no salió en la charla, pero ya lo conoces para el ingreso).</p>
+          </div>
+        </div>
+        <div class="hidden md:block overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-700 text-slate-400 uppercase">
+                <th class="py-2.5 pr-4">Skill / Competencia</th>
+                <th class="py-2.5 pr-4">Estado</th>
+                <th class="py-2.5 pr-4">Evidencia en Audio</th>
+                <th class="py-2.5">Qué faltó o cómo redondear</th>
+              </tr>
+            </thead>
+            <tbody id="skills-table-body" class="divide-y divide-slate-800 text-slate-300"></tbody>
+          </table>
+        </div>
+        <div id="skills-mobile-cards" class="md:hidden space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ACTION PLAN -->
+    <section id="tab-plan" class="hidden space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass rounded-2xl p-5 border-t-4 border-t-emerald-500 space-y-3">
+          <h2 class="text-sm font-bold text-emerald-400 uppercase">✅ Qué Seguir Haciendo</h2>
+          <ul class="text-xs text-slate-300 space-y-2.5 list-disc pl-4 leading-relaxed">
+            <li><strong>Historias reales con propósito:</strong> Tu relato de la cirugía de 8 meses y el seguro de salud fue el momento más auténtico y memorable.</li>
+            <li><strong>Metáforas estratégicas limpias:</strong> Karate vs. Boxeo comunicó disciplina y estrategia mejor que cualquier adjetivo.</li>
+            <li><strong>Conectar con el roadmap del equipo:</strong> Proponer <strong>Process Mining en GCP</strong> frente al costo de Celonis generó alianza inmediata con Karin.</li>
+            <li><strong>Gestión del cambio + datos sucios:</strong> Explicar cómo convertiste detractores en promotores y descifraste campos sin diccionario (<code>AVJ3</code>).</li>
+          </ul>
+        </div>
+
+        <div class="glass rounded-2xl p-5 border-t-4 border-t-amber-500 space-y-3">
+          <h2 class="text-sm font-bold text-amber-400 uppercase">🔧 Qué Mejorar / Preparar para el 11 Dic</h2>
+          <ul class="text-xs text-slate-300 space-y-2.5 list-disc pl-4 leading-relaxed">
+            <li><strong>Pitch inicial con cifras desde el segundo 30:</strong> Soltar USD 200K, +2% y 95% SEACE antes de entrar a detalles operativos.</li>
+            <li><strong>Alinear expectativas en Guesstimates:</strong> Si das un estimado inicial (500K) y luego calculas 100K, concilia ambos al cierre con naturalidad.</li>
+            <li><strong>Profundizar en ACORD y GCP Process Mining:</strong> Como Karin ya te visualiza empujando esa iniciativa, ten listo tu mini-plan de arquitectura (BigQuery + PM4Py + Looker).</li>
+          </ul>
+        </div>
+
+        <div class="glass rounded-2xl p-5 border-t-4 border-t-rose-500 space-y-3">
+          <h2 class="text-sm font-bold text-rose-400 uppercase">🚫 Qué NO Volver a Hacer</h2>
+          <ul class="text-xs text-slate-300 space-y-2.5 list-disc pl-4 leading-relaxed">
+            <li><strong>Alargar el icebreaker:</strong> Evita que el entrevistador tenga que cortarte para ir al grano (<code>05:37</code>).</li>
+            <li><strong>Responder lo personal antes que el negocio en retos:</strong> Cuando pregunten *"¿qué hubieras hecho diferente?"*, responde primero por **alcance/priorización** y luego el coaching.</li>
+            <li><strong>Exponer fragilidad de empresas previas:</strong> Evita frases como *"no le estaba yendo tan bien"* o *"de 30 quedamos 3 / somos workahólicos"*.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const VARIABLES = [
+      { key: 'lexico', label: 'Léxico Técnico', score: 8.0, desc: 'One-Pagers, Process Mining en GCP, SQL/Oracle, Kissflow, complejo vs. ambiguo. Faltó citar ACORD y SEACE.' },
+      { key: 'rapidez', label: 'Rapidez / Síntesis', score: 6.5, desc: 'Mejor ritmo que en Entrevista 3, pero te extendiste en el café (03:53) y en el relato afectivo de Nicolás (32:44).' },
+      { key: 'elocuencia', label: 'Elocuencia y Calidez', score: 8.3, desc: 'Excelente conexión humana, metáfora Karate/Boxeo y relato genuino de tu cirugía de 8 meses.' },
+      { key: 'criterio', label: 'Criterio Lógico / Negocio', score: 8.6, desc: 'Muy sólido en guesstimate (100K autos rojos), silos Comercial vs. Operaciones y recorte de alcance.' },
+      { key: 'alineacion', label: 'Acorde a la Pregunta', score: 8.0, desc: 'Contestaste bien casi todo; solo en 34:05 Karin tuvo que redirigirte del plano personal al reto.' },
+      { key: 'impacto', label: 'Impacto Cuantificado', score: 8.4, desc: 'Fuertes cifras en Nettalco (USD 200K, -50%) y Rappi (20% catálogo, +2% recuperación).' }
+    ];
+
+    const QUESTIONS = [
+      {
+        id: 1,
+        stage: 'Etapa 1 · Icebreaker & Llegada',
+        time: '03:00 – 05:37 (2m 37s)',
+        question: 'Charla inicial: tráfico por La Marina, café y por qué buscas presencialidad.',
+        avg: 6.8,
+        scores: { lexico: 6.5, rapidez: 5.5, elocuencia: 8.0, criterio: 7.0, alineacion: 6.8, impacto: 7.0 },
+        good: 'Empatía inmediata (ambos viven por La Marina) y justificación clara de buscar un entorno presencial tras 5 años remoto.',
+        bad: 'Te extendiste contando sobre el café, cafetería y amigos en otros países hasta que Karin te cortó amablemente en 05:37 ("pero ahorita, a ver cuál es el núcleo de tu experiencia").',
+        quote: '"Pero ahorita, a ver cuál es el núcleo de toda tu experiencia profesional." — Karin Arenaza (05:37–05:43)'
+      },
+      {
+        id: 2,
+        stage: 'Etapa 2 · Pitch, Rappi & Laraigo',
+        time: '05:40 – 11:40 (6m 00s)',
+        question: 'Núcleo de tu experiencia, qué hace Laraigo, salida de Rappi y rol de Voz del Cliente.',
+        avg: 7.7,
+        scores: { lexico: 8.0, rapidez: 7.0, elocuencia: 7.8, criterio: 8.2, alineacion: 8.2, impacto: 7.0 },
+        good: 'Perfil híbrido claro (Procesos + Datos + IA), explicación nítida de Voz del Cliente (obligatorio vs. plus vs. evitar) y extensión de contrato en Laraigo.',
+        bad: 'No soltaste cifras estrella en el pitch de apertura y dijiste que a Laraigo "no le estaba yendo tan bien" (08:15) y que en Rappi hubo "depuración" (09:44).',
+        quote: '"Tengo un perfil híbrido entre procesos, análisis de datos y ahora implementación de IA." (06:07–06:18)'
+      },
+      {
+        id: 3,
+        stage: 'Etapa 3 · Cultura & Método en Rappi',
+        time: '11:43 – 15:32 (3m 49s)',
+        question: '¿Qué rescatarías de trabajar en Rappi?',
+        avg: 8.4,
+        scores: { lexico: 8.2, rapidez: 8.0, elocuencia: 8.5, criterio: 9.0, alineacion: 9.0, impacto: 7.8 },
+        good: 'Estructura en 3 pilares (cultura owner, método One-Pagers para decidir rápido sin perder control, perfil con hambre de aprender).',
+        bad: 'Decir "somos un poquito workahólicos" (14:51) es un arma de doble filo en corporativos tradicionales, aunque lo equilibraste con el apoyo en equipo.',
+        quote: '"Algo que es muy común es utilizar One-Pagers... decisiones rápidas sin perder control." (14:09–14:44)'
+      },
+      {
+        id: 4,
+        stage: 'Etapa 4 · Historia de Éxito (Nettalco)',
+        time: '15:35 – 23:32 (7m 57s)',
+        question: 'Cuéntame una historia exitosa en primera persona (rol, retos y resultados).',
+        avg: 8.8,
+        scores: { lexico: 8.5, rapidez: 7.5, elocuencia: 8.8, criterio: 9.2, alineacion: 9.5, impacto: 9.5 },
+        good: 'Excelente narrativa: USD 200K de ahorro en compras, -50% (1 mes → 2 sem) con Kissflow, gestión del cambio transformando detractores y descifrado de campos Oracle (AVJ3).',
+        bad: 'Fue un poco larga (~8 min), aunque mantuvo la atención de Karin con repreguntas de interés.',
+        quote: '"Ahorros de más de 200 mil dólares en negociaciones y reducción de 50% en diseño con Kissflow." (20:59–21:11)'
+      },
+      {
+        id: 5,
+        stage: 'Etapa 5 · Historia de NO Éxito (Rappi)',
+        time: '23:34 – 34:50 (11m 16s)',
+        question: 'Historia donde no lograste lo esperado y qué hubieras hecho diferente.',
+        avg: 7.8,
+        scores: { lexico: 8.2, rapidez: 6.2, elocuencia: 8.0, criterio: 8.8, alineacion: 7.2, impacto: 8.5 },
+        good: 'Detectaste 20% de catálogo descontinuado por silos Operaciones/Comercial, lograste piloto con +2% de recuperación y distinguiste problema complejo vs. ambiguo (31:35). Al final propusiste acotar iniciativas.',
+        bad: 'Mencionaste "8 jefes en 4 años / de 30 quedaron 3" (30:18–30:57) y en "qué hubieras hecho diferente" te enfocaste demasiado en lo personal/afectivo hasta que Karin te redirigió en 34:05.',
+        quote: '"Ahí estamos hablando de la persona, pero para el reto..." — Karin Arenaza (34:05–34:11)'
+      },
+      {
+        id: 6,
+        stage: 'Etapa 6 · Guesstimate Autos Rojos',
+        time: '34:52 – 39:21 (4m 29s)',
+        question: '¿Cuántos autos rojos hay en Lima? Dime el número y cómo llegas a él.',
+        avg: 8.2,
+        scores: { lexico: 7.8, rapidez: 8.2, elocuencia: 8.0, criterio: 8.8, alineacion: 8.5, impacto: 8.0 },
+        good: 'No te bloqueaste; desglosaste lógica limpia: 10M habitantes → 10% con auto/capacidad (1M) → 10 colores populares equitativos (10%) → 100,000 autos rojos.',
+        bad: 'Tu número intuitivo inicial (500K) difirió de tu resultado calculado (100K), aunque Karin validó expresamente tu lógica.',
+        quote: '"De este millón por el 10%, debe haber 100,000 [autos rojos]... No hay respuesta buena ni mala, quería saber tu lógica." (39:04–39:23)'
+      },
+      {
+        id: 7,
+        stage: 'Etapa 7 · Fortalezas, Deporte & Propósito Rímac',
+        time: '39:23 – 47:20 (7m 57s)',
+        question: 'Fortalezas, debilidades, perfil personal fuera del trabajo y por qué Rímac.',
+        avg: 8.5,
+        scores: { lexico: 7.8, rapidez: 7.2, elocuencia: 9.2, criterio: 8.8, alineacion: 9.0, impacto: 8.8 },
+        good: 'Gran metáfora Karate (estratégico) vs. Boxeo (mejora continua), debilidad honesta y autoconsciente, y conexión emocional brutal con tu cirugía de 8 meses cubierta por seguro.',
+        bad: 'El tramo final sobre tus padres de 70 años fue un poco largo, aunque bien conectado con querer asegurarlos en Rímac.',
+        quote: '"Tuve una cirugía y si no fuera por el seguro quizás no hubiese vuelto a caminar en 8 meses... conozco la perspectiva de cliente." (45:54–46:12)'
+      },
+      {
+        id: 8,
+        stage: 'Etapa 8 · Cierre & GCP Process Mining',
+        time: '47:21 – 56:00 (8m 39s)',
+        question: 'Consultas sobre la posición, ingreso 11 de diciembre y sinergia con GCP Process Mining.',
+        avg: 9.1,
+        scores: { lexico: 9.0, rapidez: 8.5, elocuencia: 9.0, criterio: 9.5, alineacion: 9.5, impacto: 9.0 },
+        good: 'Excelente cierre. Preguntaste cómo aportar desde el día 1 y conectaste directo con Process Mining en GCP frente al alto costo de Celonis. Karin habló en plural ("podemos meter más empuje") y te detalló la estructura de los 4 Chapter Leads.',
+        bad: 'Ninguna brecha relevante; cierre de altísima sintonía.',
+        quote: '"Estamos justo en esa parte, como que podemos meter más empuje porque hay mucho que explotar en data." — Karin Arenaza (54:32–54:44)'
+      }
+    ];
+
+    const SKILLS_AUDIT = [
+      { skill: 'Procesos E2E & Gestión del Cambio', status: 'ok', label: 'Comunicado con éxito', ev: 'Nettalco (USD 200K, -50%), Kissflow, detractores → promotores.', gap: 'Sin brecha.' },
+      { skill: 'Data & SQL en Entornos Reales', status: 'ok', label: 'Comunicado con éxito', ev: 'Oracle sin diccionario (AVJ3), One-Pagers, cifras de catálogo en Rappi.', gap: 'Sin brecha.' },
+      { skill: 'Process Mining en GCP', status: 'ok', label: 'Comunicado con éxito', ev: 'Cierre en 54:15 conectando GCP vs. costo de Celonis.', gap: 'Preparar arquitectura BigQuery + PM4Py para el día 1.' },
+      { skill: 'Liderazgo & Comunicación Ejecutiva', status: 'ok', label: 'Comunicado con éxito', ev: 'One-Pagers en Rappi, conexión humana y propósito en Rímac.', gap: 'Controlar extensión en icebreaker y pitch inicial.' },
+      { skill: 'Pensamiento Lógico / Guesstimate', status: 'ok', label: 'Comunicado con éxito', ev: 'Cálculo estructurado de autos rojos en Lima (100K).', gap: 'Conciliar número inicial vs. cálculo final.' },
+      { skill: 'Priorización Bajo Restricciones', status: 'mid', label: 'Parcial', ev: 'Acotar iniciativas ante falta de manos en 34:11 tras redirección.', gap: 'Responder primero por alcance/negocio antes que por afecto.' },
+      { skill: 'IA Agéntica a Escala Enterprise', status: 'mid', label: 'Parcial', ev: 'Laraigo Voz del Cliente y agentes omnicanal.', gap: 'Faltó citar SEACE (95% precisión) y ENEL (+100 ramas).' },
+      { skill: 'Estándar de Seguros ACORD', status: 'miss', label: 'No mencionado', ev: 'No surgió el tema en la conversación con Karin.', gap: 'Repasar los 4 pilares ACORD antes del 11 de diciembre.' }
+    ];
+
+    // Render KPI Cards
+    const kpiContainer = document.getElementById('global-kpi-cards');
+    VARIABLES.forEach(v => {
+      const color = v.score >= 8.0 ? 'text-emerald-400 border-emerald-500/30' : v.score >= 7.0 ? 'text-amber-400 border-amber-500/30' : 'text-rose-400 border-rose-500/30';
+      kpiContainer.innerHTML += `
+        <div class="glass rounded-xl p-3.5 border ${color.split(' ')[1]}">
+          <div class="text-[11px] font-semibold text-slate-400 uppercase">${v.label}</div>
+          <div class="text-2xl font-black ${color.split(' ')[0]} mt-1 score-pill">${v.score.toFixed(1)}<span class="text-xs text-slate-500 font-normal"> / 10</span></div>
+          <p class="text-[11px] text-slate-400 mt-1.5 leading-snug">${v.desc}</p>
+        </div>`;
+    });
+
+    // Render Time Bars
+    const timeData = [
+      { label: 'Historia NO Éxito Rappi (E5)', min: 11.3, color: 'bg-amber-500' },
+      { label: 'Cierre & GCP Process Mining (E8)', min: 8.7, color: 'bg-emerald-500' },
+      { label: 'Historia Éxito Nettalco (E4)', min: 8.0, color: 'bg-teal-500' },
+      { label: 'Fortalezas, Deporte & Rímac (E7)', min: 8.0, color: 'bg-sky-500' },
+      { label: 'Pitch, Rappi & Laraigo (E2)', min: 6.0, color: 'bg-indigo-500' },
+      { label: 'Guesstimate Autos Rojos (E6)', min: 4.5, color: 'bg-purple-500' },
+      { label: 'Cultura & Método Rappi (E3)', min: 3.8, color: 'bg-cyan-500' },
+      { label: 'Icebreaker Café/Tráfico (E1)', min: 2.6, color: 'bg-rose-500' }
+    ];
+    const timeContainer = document.getElementById('time-bars');
+    timeData.forEach(t => {
+      const pct = Math.round((t.min / 52.9) * 100);
+      timeContainer.innerHTML += `
+        <div>
+          <div class="flex justify-between text-slate-300 mb-1"><span>${t.label}</span><span class="font-bold">${t.min} min (${pct}%)</span></div>
+          <div class="w-full bg-slate-800 rounded-full h-2"><div class="${t.color} h-2 rounded-full" style="width:${pct}%"></div></div>
+        </div>`;
+    });
+
+    function renderQuestions(filter = 'all') {
+      const container = document.getElementById('questions-container');
+      container.innerHTML = '';
+      QUESTIONS.filter(q => {
+        if (filter === 'high') return q.avg >= 8.0;
+        if (filter === 'low') return q.avg < 8.0;
+        return true;
+      }).forEach(q => {
+        const badgeColor = q.avg >= 8.0 ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/40' : q.avg >= 7.0 ? 'bg-amber-500/15 text-amber-400 border-amber-500/40' : 'bg-rose-500/15 text-rose-400 border-rose-500/40';
+        const bars = Object.entries(q.scores).map(([k, val]) => {
+          const lbl = VARIABLES.find(v => v.key === k).label;
+          const barCol = val >= 8.0 ? 'bg-emerald-500' : val >= 7.0 ? 'bg-amber-500' : 'bg-rose-500';
+          return `
+            <div class="bg-slate-900/80 rounded-lg p-2.5 border border-slate-800">
+              <div class="flex justify-between text-[11px] mb-1">
+                <span class="text-slate-400">${lbl}</span>
+                <span class="font-bold text-white">${val.toFixed(1)}</span>
+              </div>
+              <div class="w-full bg-slate-800 h-1.5 rounded-full"><div class="${barCol} h-1.5 rounded-full" style="width:${val*10}%"></div></div>
+            </div>`;
+        }).join('');
+
+        container.innerHTML += `
+          <div class="glass rounded-2xl p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2 text-xs text-slate-400 font-semibold">
+                  <span class="text-rose-400">${q.stage}</span>
+                  <span>•</span>
+                  <span>${q.time}</span>
+                </div>
+                <h3 class="text-base font-bold text-white mt-1">${q.question}</h3>
+              </div>
+              <div class="px-3 py-1.5 rounded-xl border ${badgeColor} text-sm font-black shrink-0 score-pill">
+                ${q.avg.toFixed(1)} / 10
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">${bars}</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div class="p-3.5 rounded-xl bg-emerald-950/30 border border-emerald-500/25">
+                <div class="font-bold text-emerald-400 uppercase mb-1">Lo que hiciste bien</div>
+                <p class="text-slate-300 leading-relaxed">${q.good}</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-rose-950/30 border border-rose-500/25">
+                <div class="font-bold text-rose-400 uppercase mb-1">Brecha / Qué ajustar</div>
+                <p class="text-slate-300 leading-relaxed">${q.bad}</p>
+              </div>
+            </div>
+            <div class="text-xs italic text-slate-400 bg-slate-900/70 px-3.5 py-2.5 rounded-lg border-l-2 border-slate-600">
+              <strong class="not-italic text-slate-300">Cita verificada:</strong> ${q.quote}
+            </div>
+          </div>`;
+      });
+    }
+    renderQuestions();
+    function filterQuestions(mode) { renderQuestions(mode); }
+
+    const skillsBody = document.getElementById('skills-table-body');
+    const skillsMobile = document.getElementById('skills-mobile-cards');
+    SKILLS_AUDIT.forEach(s => {
+      const pill = s.status === 'ok' ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30' : s.status === 'mid' ? 'bg-amber-500/15 text-amber-400 border-amber-500/30' : 'bg-rose-500/15 text-rose-400 border-rose-500/30';
+      skillsBody.innerHTML += `
+        <tr>
+          <td class="py-3 pr-4 font-semibold text-white">${s.skill}</td>
+          <td class="py-3 pr-4"><span class="px-2 py-0.5 rounded border text-[11px] font-bold ${pill}">${s.label}</span></td>
+          <td class="py-3 pr-4 text-slate-300">${s.ev}</td>
+          <td class="py-3 text-slate-400">${s.gap}</td>
+        </tr>`;
+      skillsMobile.innerHTML += `
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2 text-xs">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-bold text-white">${s.skill}</div>
+            <span class="px-2 py-0.5 rounded border text-[10px] font-bold shrink-0 ${pill}">${s.label}</span>
+          </div>
+          <div><span class="text-slate-400 font-semibold">Evidencia:</span> <span class="text-slate-300">${s.ev}</span></div>
+          <div><span class="text-rose-400 font-semibold">Brecha:</span> <span class="text-slate-400">${s.gap}</span></div>
+        </div>`;
+    });
+
+    new Chart(document.getElementById('radarChart'), {
+      type: 'radar',
+      data: {
+        labels: VARIABLES.map(v => v.label),
+        datasets: [
+          {
+            label: 'Entrevista 4 (Karin - 82)',
+            data: VARIABLES.map(v => v.score),
+            backgroundColor: 'rgba(16, 185, 129, 0.22)',
+            borderColor: '#10b981',
+            pointBackgroundColor: '#34d399',
+            borderWidth: 2
+          },
+          {
+            label: 'Entrevista 3 (Antonio - 78)',
+            data: [7.6, 5.5, 7.2, 8.2, 7.6, 8.2],
+            backgroundColor: 'rgba(244, 63, 94, 0.08)',
+            borderColor: 'rgba(244, 63, 94, 0.5)',
+            borderDash: [4, 4],
+            borderWidth: 1.5
+          }
+        ]
+      },
+      options: {
+        scales: {
+          r: {
+            min: 0, max: 10,
+            ticks: { stepSize: 2, color: '#94a3b8', backdropColor: 'transparent' },
+            grid: { color: 'rgba(148, 163, 184, 0.15)' },
+            angleLines: { color: 'rgba(148, 163, 184, 0.15)' },
+            pointLabels: { color: '#e2e8f0', font: { size: 11, weight: '600' } }
+          }
+        },
+        plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } }
+      }
+    });
+
+    new Chart(document.getElementById('stageBarChart'), {
+      type: 'bar',
+      data: {
+        labels: QUESTIONS.map(q => `E${q.id}: ${q.stage.split('·')[1].trim().slice(0, 16)}`),
+        datasets: [{
+          label: 'Score promedio',
+          data: QUESTIONS.map(q => q.avg),
+          backgroundColor: QUESTIONS.map(q => q.avg >= 8.0 ? '#10b981' : q.avg >= 7.5 ? '#f59e0b' : '#f43f5e'),
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: { min: 0, max: 10, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148, 163, 184, 0.12)' } },
+          x: { ticks: { color: '#cbd5e1', font: { size: 10 } }, grid: { display: false } }
+        },
+        plugins: { legend: { display: false } }
+      }
+    });
+
+    function switchTab(name) {
+      ['global', 'preguntas', 'skills', 'plan'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
+        document.getElementById('btn-' + t).classList.toggle('active', t === name);
+      });
+    }
+  </script>
+</body>
+</html>
